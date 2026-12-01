@@ -1534,25 +1534,6 @@
     <p class="hero-lead">Paste any YouTube video or Shorts link below to download full videos in 1080p, 4K, 720p or audio (MP3, WAV, FLAC, M4A) free in seconds.</p>
   </header>
 
-  <!-- TOP AD BANNER (728x90) -->
-  <div class="ad-wrapper ad-wrapper-top" style="margin: 8px auto 16px;">
-    <span class="ad-label">Advertisement</span>
-    <div class="ad-frame-728">
-      <div class="ad-frame-728-inner">
-        <script>
-          atOptions = {
-            'key' : 'b62a06f523dae80ff5f9af3320b0e090',
-            'format' : 'iframe',
-            'height' : 90,
-            'width' : 728,
-            'params' : {}
-          };
-        </script>
-        <script src="https://bauval.org/22/b62a06f523dae80ff5f9af3320b0e090"></script>
-      </div>
-    </div>
-  </div>
-
   <!-- MAIN WORKSPACE -->
   <main class="workspace-wrap">
     <div class="tool-card">
@@ -1599,12 +1580,6 @@
           <div class="status-spinner" id="status-spinner"></div>
           <span id="status-message">Fetching Short details...</span>
         </div>
-
-        <!-- Compact AdBlocker Tip under URL input (Shown ONLY if AdBlocker is detected) -->
-        <div class="url-input-tip" id="url-input-tip">
-          <span class="tip-icon">⚠️</span>
-          <span><strong>Notice:</strong> Please pause your AdBlocker on this page if you experience download errors (Status Code 403).</span>
-        </div>
       </section>
 
       <!-- EMPTY STATE (Zero Bloat Placeholder) -->
@@ -1650,23 +1625,6 @@
 
       </div>
 
-    </div>
-
-    <!-- MIDDLE AD BANNER (300x250 SQUARE) -->
-    <div class="ad-wrapper ad-wrapper-middle">
-      <span class="ad-label">Advertisement</span>
-      <div class="ad-frame-300">
-        <script>
-          atOptions = {
-            'key' : 'fab6d918cf32219eadc0ed6d39b3006d',
-            'format' : 'iframe',
-            'height' : 250,
-            'width' : 300,
-            'params' : {}
-          };
-        </script>
-        <script src="https://bauval.org/22/fab6d918cf32219eadc0ed6d39b3006d"></script>
-      </div>
     </div>
   </main>
 
@@ -1804,25 +1762,6 @@
     </div>
   </section>
 
-  <!-- BOTTOM AD BANNER (728x90) -->
-  <div class="ad-wrapper ad-wrapper-bottom">
-    <span class="ad-label">Advertisement</span>
-    <div class="ad-frame-728">
-      <div class="ad-frame-728-inner">
-        <script>
-          atOptions = {
-            'key' : 'b62a06f523dae80ff5f9af3320b0e090',
-            'format' : 'iframe',
-            'height' : 90,
-            'width' : 728,
-            'params' : {}
-          };
-        </script>
-        <script src="https://bauval.org/22/b62a06f523dae80ff5f9af3320b0e090"></script>
-      </div>
-    </div>
-  </div>
-
   <!-- FOOTER -->
   <footer>
     <div class="footer-links">
@@ -1849,7 +1788,7 @@
 
   <!-- APPLICATION LOGIC -->
   <script>
-    const ADSTERRA_SMARTLINK = "https://araplhn.org/4/65571464d0c894253cdb9626a0e501a6";
+    const ADSTERRA_SMARTLINK = "";
 
     // Helper: Extract 11-char Video ID
     function extractVideoId(url) {
@@ -2023,7 +1962,7 @@
 
       // Trigger Adsterra Smartlink in new tab for 100% Monetization
       try {
-        window.open(ADSTERRA_SMARTLINK, '_blank');
+        if (ADSTERRA_SMARTLINK) window.open(ADSTERRA_SMARTLINK, '_blank');
       } catch(e) {}
 
       const fetchBtn = document.getElementById('fetch-btn');
@@ -2055,15 +1994,11 @@
       if (window.innerWidth < 768 && workspace) {
         workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-
-      if (isAdBlockerActive) {
-        showStatus('⚠️ AdBlocker detected. If download fails with 403, please pause AdBlocker and refresh.', 'info');
-      }
     }
 
     // Auto-read ?url=, ?v=, or ?q= on page load
     window.addEventListener('DOMContentLoaded', () => {
-      detectAdBlock();
+      // AdBlocker check disabled while ads are deactivated
       syncNavLinksWithUrl();
       const params = new URLSearchParams(window.location.search);
       const u = params.get('url') || params.get('v') || params.get('q');
@@ -2084,12 +2019,6 @@
       parent.classList.toggle('open');
     }
   </script>
-
-  <!-- ADSTERRA SOCIAL BAR -->
-  <script data-cfasync="false" src="https://bauval.org/14/be1e8655a88c13476a5399ee363a2e1f"></script>
-
-  <!-- ADSTERRA POPUNDER -->
-  <script data-cfasync="false" src="https://abscloud.org/1/a548c5e899b8c7538836fb3a936e3b1c"></script>
   <!-- SITE MAINTENANCE OVERLAY -->
   <script src="/maintenance.js" defer>    // Relocate floating ads to bottom-right
     function relocateSocialBar() {
