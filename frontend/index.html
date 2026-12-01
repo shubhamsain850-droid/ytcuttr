@@ -47,7 +47,7 @@
     "@type": "WebApplication",
     "name": "YTCuttr",
     "url": "https://ytcuttr.com/",
-    "description": "Free online YouTube video clip cutter and downloader. Cut and download specific parts of YouTube videos by setting start and end timestamps.",
+    "description": "Free online YouTube video clip cutter. Cut and save specific segments of public YouTube videos by setting start and end timestamps.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "All",
     "browserRequirements": "Requires JavaScript. Requires HTML5.",
@@ -61,84 +61,100 @@
 
   <!-- FAQPage Schema -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How do I cut a clip from a YouTube video online?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Paste any YouTube video URL into YTCuttr, click Get Video, set your Start Time and End Time in HH:MM:SS format (or use the timeline slider), select your quality, and click Download Clip. No software, signup, or watermark."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I clip a YouTube video longer than 60 seconds?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. YouTube retired viewer Clips in April 2026 and previously capped clips at 60 seconds. On YTCuttr, source videos can be any length and each trimmed MP4 clip can be up to 5 minutes (300 seconds) long."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I cut a clip from a YouTube live stream?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, once a public live stream ends and is archived as a YouTube VOD, paste its URL into YTCuttr and extract any segment up to 5 minutes long without downloading the entire multi-hour broadcast."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I find the exact timestamp for my clip?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Play the video inside YTCuttr's preview player, pause at your target moment, and click Set to Player Time—or type exact HH:MM:SS timestamps and adjust with the -1s / +1s buttons."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does YTCuttr add a watermark or require an account?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. Every exported clip is watermark-free and requires no registration, email, or credit card."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I save a trimmed YouTube clip to my phone?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Open ytcuttr.com in Safari on iPhone or Chrome on Android, paste the link, set your timestamps, and tap Download. On Android it saves to Downloads; on iPhone open the file in the Files app, tap Share, and choose Save Video."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What video and audio qualities are supported?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "YTCuttr detects available resolutions for each video—typically 360p, 480p, 720p, and 1080p Full HD, plus 1440p or 4K when offered by the source video. You can also choose Audio Only (M4A) here or use our YouTube Audio Cutter for WAV, FLAC, and 320kbps MP3."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is YTCuttr safe to use? Does it store my videos?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "YTCuttr does not store your videos or personal data. Processed clips are automatically deleted from our servers after delivery."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why use YTCuttr instead of downloading the full video?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Downloading a multi-hour podcast or stream just to use a 45-second segment wastes bandwidth and storage. YTCuttr slices only the exact timestamp window you select."
-        }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I cut a clip from a YouTube video online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste any public YouTube video URL into YTCuttr, click Get Video, set your Start Time and End Time in HH:MM:SS format (or drag the timeline handles), choose your quality, and click Download Clip. No software, signup, or watermark."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I cut a middle segment without downloading the whole video?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. When you need a 30-second highlight or lecture excerpt from the middle of a 2-hour video or podcast, YTCuttr slices and downloads only the exact timestamp window you select instead of saving the entire source file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I clip a YouTube video longer than 60 seconds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. YouTube retired viewer Clips in April 2026 and previously capped clips at 60 seconds. On YTCuttr, source videos can be any length and each trimmed MP4 clip can be up to 5 minutes (300 seconds) long."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I cut a clip from a YouTube live stream?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, once a public live stream ends and is archived as a YouTube VOD, paste its URL into YTCuttr and extract any segment up to 5 minutes long without downloading the entire multi-hour broadcast."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did a private, members-only, or active live stream fail to cut?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "YTCuttr can only fetch public or unlisted non-DRM streams. Private videos, channel-members-only streams, age-restricted uploads requiring sign-in, and currently broadcasting live streams cannot be sliced until the stream finishes and publishes as a standard VOD."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the exact timestamp for my clip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Play the video inside YTCuttr's preview player, pause at your target moment, and click Set to Current Time as Start or End—or type exact HH:MM:SS timestamps and fine-tune with the -1s / +1s buttons."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does YTCuttr add a watermark or require an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every exported clip is watermark-free and requires no registration, email, or credit card."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I save a trimmed YouTube clip to my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open ytcuttr.com in Safari on iPhone or Chrome on Android, paste the link, set your timestamps, and tap Download Clip. On Android it saves to Downloads; on iPhone open the downloaded MP4 in the Files app, tap Share, and choose Save Video to send it to Photos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What video and audio qualities are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "YTCuttr detects available resolutions for each video—typically 360p, 480p, 720p, and 1080p Full HD, plus 1440p or 4K when offered by the source video. You can also choose Audio Only (M4A) here or open our YouTube Audio Cutter for WAV, FLAC, and 320kbps MP3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is YTCuttr safe to use? Does it store my videos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "YTCuttr does not store your videos or personal data. Processed clips are automatically removed from our servers after delivery."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why use YTCuttr instead of downloading the full video?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Downloading a multi-hour podcast or stream just to use a 45-second segment wastes bandwidth and storage. YTCuttr extracts only the exact timestamp window you select."
+      }
+    }
+  ]
+}
   </script>
 
   <!-- HowTo Schema -->
@@ -2159,9 +2175,8 @@
 
   <!-- HERO -->
   <header class="hero">
-    <h1>Free YouTube Video Cutter <span>&amp; Downloader</span></h1>
-    <p class="hero-lead">Paste any YouTube video or Shorts link, select start &amp; end timestamps, and download your
-      clip free in seconds.</p>
+    <h1>YouTube Video Cutter <span>&mdash; Cut Clips by Timestamp</span></h1>
+    <p class="hero-lead">Paste any public YouTube video, Short, or archived stream link, set start &amp; end timestamps, and save your trimmed MP4 clip free.</p>
   </header>
 
   <!-- WORKSPACE TOOL CONTAINER -->
@@ -2403,8 +2418,8 @@
         <div class="trust-badge"><span>✅</span> No Signup Required</div>
         <div class="trust-badge"><span>✅</span> Up to 5 Min Clips</div>
         <div class="trust-badge"><span>✅</span> 4K &amp; Audio Only</div>
-        <div class="trust-badge"><span>✅</span> High-Precision Cuts</div>
-        <div class="trust-badge"><span>✅</span> 100% Free Forever</div>
+        <div class="trust-badge"><span>✅</span> Keyframe-Aligned Cuts</div>
+        <div class="trust-badge"><span>✅</span> Archived Live Streams</div>
       </div>
     </div>
   </main>
@@ -2472,9 +2487,8 @@
             </svg>
           </div>
           <div class="feat-body">
-            <h3>YouTube Shorts Download</h3>
-            <p>Download any YouTube Short instantly. Paste a youtube.com/shorts/ link and save the vertical video to
-              your device in full quality — no app needed.</p>
+            <h3>Clip Shorts &amp; Archived VODs</h3>
+            <p>Trim moments from vertical YouTube Shorts or multi-hour archived live streams without waiting for the entire broadcast to finish saving.</p>
           </div>
         </div>
 
@@ -2491,8 +2505,7 @@
           </div>
           <div class="feat-body">
             <h3>Up to 4K Quality</h3>
-            <p>Choose your preferred resolution — 4K Ultra HD, 1080p Full HD, 720p, 480p, 360p, or Audio Only. Always
-              get the best quality the video offers.</p>
+            <p>Choose your preferred resolution &mdash; 4K Ultra HD, 1440p, 1080p Full HD, 720p, 480p, 360p, or Audio Only when offered by the source video.</p>
           </div>
         </div>
 
@@ -2566,43 +2579,32 @@
       <div style="max-width:900px;margin:0 auto;">
         <h2
           style="font-family:var(--display);font-size:clamp(22px,4vw,32px);font-weight:800;text-align:center;margin-bottom:8px;letter-spacing:-0.02em;">
-          Popular Use Cases</h2>
-        <p style="text-align:center;color:var(--muted);font-size:15px;margin-bottom:36px;">What people use YTCuttr for
-          every day</p>
+          Popular Clip-Cutting Use Cases</h2>
+        <p style="text-align:center;color:var(--muted);font-size:15px;margin-bottom:36px;">What creators, students, and editors use YTCuttr for every day</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;">
 
-          <div
-            style="background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius);padding:22px 20px;">
+          <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius);padding:22px 20px;">
             <div style="font-size:28px;margin-bottom:10px;">&#9986;&#65039;</div>
-            <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;line-height:1.4;">Download YouTube Video From
-              Specific Time</h3>
-            <p style="font-size:13px;color:var(--muted);line-height:1.6;">Paste URL &rarr; Set timestamp &rarr; Download
-              only that part</p>
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;line-height:1.4;">Cut Middle Part of Any Video</h3>
+            <p style="font-size:13px;color:var(--muted);line-height:1.6;">Paste URL &rarr; Set timestamps &rarr; Extract only that slice</p>
           </div>
 
-          <div
-            style="background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius);padding:22px 20px;">
+          <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius);padding:22px 20px;">
             <div style="font-size:28px;margin-bottom:10px;">&#9201;&#65039;</div>
-            <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;line-height:1.4;">YouTube Downloader With Time
-              Selection</h3>
-            <p style="font-size:13px;color:var(--muted);line-height:1.6;">Select exact start &amp; end time &mdash; no
-              full video needed</p>
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;line-height:1.4;">Precision Start &amp; End Selection</h3>
+            <p style="font-size:13px;color:var(--muted);line-height:1.6;">Nudge with -1s / +1s controls &mdash; no full file needed</p>
           </div>
 
-          <div
-            style="background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius);padding:22px 20px;">
-            <div style="font-size:28px;margin-bottom:10px;">&#128229;</div>
-            <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;line-height:1.4;">Download Part of YouTube Video
-              Free</h3>
-            <p style="font-size:13px;color:var(--muted);line-height:1.6;">Extract any segment from any length video</p>
+          <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius);padding:22px 20px;">
+            <div style="font-size:28px;margin-bottom:10px;">&#127891;</div>
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;line-height:1.4;">Save Lecture &amp; Podcast Highlights</h3>
+            <p style="font-size:13px;color:var(--muted);line-height:1.6;">Trim up to 5-minute clips from multi-hour uploads</p>
           </div>
 
-          <div
-            style="background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius);padding:22px 20px;">
+          <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:var(--radius);padding:22px 20px;">
             <div style="font-size:28px;margin-bottom:10px;">&#128308;</div>
-            <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;line-height:1.4;">YouTube Live Stream Clip
-              Downloader</h3>
-            <p style="font-size:13px;color:var(--muted);line-height:1.6;">Works on recorded live streams too</p>
+            <h3 style="font-size:15px;font-weight:700;margin-bottom:8px;line-height:1.4;">Clip Archived YouTube Live Streams</h3>
+            <p style="font-size:13px;color:var(--muted);line-height:1.6;">Works on finished stream VODs &amp; gaming broadcasts</p>
           </div>
 
         </div>
@@ -2613,23 +2615,11 @@
     <!-- ABOUT SECTION -->
     <section class="about-section" aria-label="About YTCuttr">
       <div class="about-inner">
-        <h2>The Best Free YouTube Video Cutter &amp; Downloader</h2>
-        <p>YTCuttr is a free, browser-based tool built for anyone who wants more control over YouTube content. Whether
-          you need a short clip from a long tutorial or want to download an entire video in high definition, YTCuttr
-          makes it quick and effortless — with no software installation and no account required.</p>
-        <p>What sets YTCuttr apart is its <strong>Clip Cutter</strong> feature. Unlike standard YouTube downloaders,
-          YTCuttr lets you define a precise start and end timestamp to extract exactly the segment you need. This is
-          ideal for saving a key moment from a lecture, a highlight from a sports match, a recipe demo from a cooking
-          video, or any memorable scene you want to keep.</p>
-        <p>YTCuttr also offers full support for <strong>YouTube Shorts</strong>. Paste any Shorts URL and download it
-          just as easily as a regular video. From trending clips to educational Shorts, save them to your device for
-          offline viewing anytime.</p>
-        <p>With quality options ranging from compact 360p to crisp 4K Ultra HD, and an audio-only mode for podcasts and
-          music, YTCuttr gives you the flexibility to choose exactly the format that suits your needs.</p>
-        <p><em>⚠️ Personal Use Disclaimer: YTCuttr is designed for personal, non-commercial use only. Please ensure you
-            have the rights to download any content. Only download videos you own, have permission to download, or that
-            are licensed under Creative Commons. Always respect content creators and YouTube’s Terms of Service.</em>
-        </p>
+        <h2>Why Use YTCuttr to Cut YouTube Clips by Timestamp?</h2>
+        <p>YTCuttr is a free, browser-based YouTube video trimmer built for editors, students, and anyone who needs an exact video clip without downloading a multi-hour file. Set your start and end timestamps right in your browser, preview the exact segment, and export a clean MP4 with zero software or registration.</p>
+        <p>What makes YTCuttr's <strong>Timestamp Clip Cutter</strong> practical after YouTube retired viewer Clips in April 2026 is control over length and output: trim segments up to <strong>5 minutes (300 seconds)</strong> from videos of any length—ideal for lecture explanations, sports highlights, podcast soundbites, or archived stream moments.</p>
+        <p>Need a complete Short or full public video (up to 30 minutes) without setting timestamps? Use our dedicated <a href="/youtube-shorts-downloader/" style="color:var(--red);font-weight:600;text-decoration:underline;">Shorts &amp; Full Video Downloader</a>. Want WAV, FLAC, or 320kbps MP3 audio? Switch to our <a href="/youtube-audio-cutter/" style="color:var(--red);font-weight:600;text-decoration:underline;">YouTube Audio Cutter</a>.</p>
+        <p><em>&#9888;&#65039; Personal Use Notice: YTCuttr is intended for personal, non-commercial use only. Only trim and save clips from videos you own, have permission to reuse, or that carry an appropriate license such as Creative Commons.</em></p>
       </div>
     </section>
 
@@ -2656,13 +2646,20 @@
     <section class="faq-section" aria-label="Frequently Asked Questions">
       <h2>Frequently Asked Questions</h2>
       <div id="faq-list">
-
         <div class="faq-item">
           <button class="faq-q" onclick="toggleFaq(this)">
             How do I cut a clip from a YouTube video online?
             <span class="chev">&#9660;</span>
           </button>
-          <div class="faq-a">Paste any YouTube video URL into YTCuttr, click Get Video, set your Start Time and End Time in HH:MM:SS format (or use the timeline slider), select your quality, and click Download Clip. No software, signup, or watermark.</div>
+          <div class="faq-a">Paste any public YouTube video URL into YTCuttr, click Get Video, set your Start Time and End Time in HH:MM:SS format (or drag the timeline handles), choose your quality, and click Download Clip. No software, signup, or watermark.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Can I cut a middle segment without downloading the whole video?
+            <span class="chev">&#9660;</span>
+          </button>
+          <div class="faq-a">Yes. When you need a 30-second highlight or lecture excerpt from the middle of a 2-hour video or podcast, YTCuttr slices and downloads only the exact timestamp window you select instead of saving the entire source file.</div>
         </div>
 
         <div class="faq-item">
@@ -2683,10 +2680,18 @@
 
         <div class="faq-item">
           <button class="faq-q" onclick="toggleFaq(this)">
+            Why did a private, members-only, or active live stream fail to cut?
+            <span class="chev">&#9660;</span>
+          </button>
+          <div class="faq-a">YTCuttr can only fetch public or unlisted non-DRM streams. Private videos, channel-members-only streams, age-restricted uploads requiring sign-in, and currently broadcasting live streams cannot be sliced until the stream finishes and publishes as a standard VOD.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
             How do I find the exact timestamp for my clip?
             <span class="chev">&#9660;</span>
           </button>
-          <div class="faq-a">Play the video inside YTCuttr's preview player, pause at your target moment, and click Set to Player Time—or type exact HH:MM:SS timestamps and adjust with the -1s / +1s buttons.</div>
+          <div class="faq-a">Play the video inside YTCuttr's preview player, pause at your target moment, and click Set to Current Time as Start or End—or type exact HH:MM:SS timestamps and fine-tune with the -1s / +1s buttons.</div>
         </div>
 
         <div class="faq-item">
@@ -2702,7 +2707,7 @@
             How do I save a trimmed YouTube clip to my phone?
             <span class="chev">&#9660;</span>
           </button>
-          <div class="faq-a">Open ytcuttr.com in Safari on iPhone or Chrome on Android, paste the link, set your timestamps, and tap Download. On Android it saves to Downloads; on iPhone open the file in the Files app, tap Share, and choose Save Video.</div>
+          <div class="faq-a">Open ytcuttr.com in Safari on iPhone or Chrome on Android, paste the link, set your timestamps, and tap Download Clip. On Android it saves to Downloads; on iPhone open the downloaded MP4 in the Files app, tap Share, and choose Save Video to send it to Photos.</div>
         </div>
 
         <div class="faq-item">
@@ -2710,7 +2715,7 @@
             What video and audio qualities are supported?
             <span class="chev">&#9660;</span>
           </button>
-          <div class="faq-a">YTCuttr detects available resolutions for each video—typically 360p, 480p, 720p, and 1080p Full HD, plus 1440p or 4K when offered by the source video. You can also choose Audio Only (M4A) here or use our YouTube Audio Cutter for WAV, FLAC, and 320kbps MP3.</div>
+          <div class="faq-a">YTCuttr detects available resolutions for each video—typically 360p, 480p, 720p, and 1080p Full HD, plus 1440p or 4K when offered by the source video. You can also choose Audio Only (M4A) here or open our YouTube Audio Cutter for WAV, FLAC, and 320kbps MP3.</div>
         </div>
 
         <div class="faq-item">
@@ -2718,7 +2723,7 @@
             Is YTCuttr safe to use? Does it store my videos?
             <span class="chev">&#9660;</span>
           </button>
-          <div class="faq-a">YTCuttr does not store your videos or personal data. Processed clips are automatically deleted from our servers after delivery.</div>
+          <div class="faq-a">YTCuttr does not store your videos or personal data. Processed clips are automatically removed from our servers after delivery.</div>
         </div>
 
         <div class="faq-item">
@@ -2726,9 +2731,8 @@
             Why use YTCuttr instead of downloading the full video?
             <span class="chev">&#9660;</span>
           </button>
-          <div class="faq-a">Downloading a multi-hour podcast or stream just to use a 45-second segment wastes bandwidth and storage. YTCuttr slices only the exact timestamp window you select.</div>
+          <div class="faq-a">Downloading a multi-hour podcast or stream just to use a 45-second segment wastes bandwidth and storage. YTCuttr extracts only the exact timestamp window you select.</div>
         </div>
-
       </div>
     </section>
 
