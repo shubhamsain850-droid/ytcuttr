@@ -134,7 +134,15 @@
       "name": "What video and audio qualities are supported?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "YTCuttr detects available resolutions for each video—typically 360p, 480p, 720p, and 1080p Full HD, plus 1440p or 4K when offered by the source video. You can also choose Audio Only (M4A) here or open our YouTube Audio Cutter for WAV, FLAC, and 320kbps MP3."
+        "text": "YTCuttr detects available resolutions for each video—typically 360p, 480p, 720p, and 1080p Full HD (including 60fps), plus 1440p or 4K (2160p / 3840x2160) when offered by the source video, with no 360p paywall and merged AAC audio. You can also choose Audio Only (M4A) here or open our YouTube Audio Cutter for WAV, FLAC, and 320kbps MP3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I cut 4K (2160p) 60fps YouTube clips for Premiere Pro, DaVinci Resolve, or CapCut?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. When the creator uploaded in 2160p or 1440p (H.264, VP9, or AV1), YTCuttr fetches only your selected timestamp slice (up to 5 minutes / 500 MB) and muxes it with the original AAC audio track into a standard MP4 ready for Premiere Pro, DaVinci Resolve, Final Cut Pro, or CapCut."
       }
     },
     {
@@ -2417,9 +2425,9 @@
         <div class="trust-badge"><span>✅</span> No Watermark</div>
         <div class="trust-badge"><span>✅</span> No Signup Required</div>
         <div class="trust-badge"><span>✅</span> Up to 5 Min Clips</div>
-        <div class="trust-badge"><span>✅</span> 4K &amp; Audio Only</div>
+        <div class="trust-badge"><span>✅</span> 4K (2160p) &amp; 60fps</div>
         <div class="trust-badge"><span>✅</span> Keyframe-Aligned Cuts</div>
-        <div class="trust-badge"><span>✅</span> Archived Live Streams</div>
+        <div class="trust-badge"><span>✅</span> No 360p Paywall</div>
       </div>
     </div>
   </main>
@@ -2504,8 +2512,8 @@
             </svg>
           </div>
           <div class="feat-body">
-            <h3>Up to 4K Quality</h3>
-            <p>Choose your preferred resolution &mdash; 4K Ultra HD, 1440p, 1080p Full HD, 720p, 480p, 360p, or Audio Only when offered by the source video.</p>
+            <h3>Up to 4K (2160p) &amp; 60fps</h3>
+            <p>Trim clips in 4K (2160p), 1440p, or 1080p Full HD at 60fps with merged AAC audio when offered by the source video &mdash; with zero 360p paywall.</p>
           </div>
         </div>
 
@@ -2618,6 +2626,7 @@
         <h2>Why Use YTCuttr to Cut YouTube Clips by Timestamp?</h2>
         <p>YTCuttr is a free, browser-based YouTube video trimmer built for editors, students, and anyone who needs an exact video clip without downloading a multi-hour file. Set your start and end timestamps right in your browser, preview the exact segment, and export a clean MP4 with zero software or registration.</p>
         <p>What makes YTCuttr's <strong>Timestamp Clip Cutter</strong> practical after YouTube retired viewer Clips in April 2026 is control over length and output: trim segments up to <strong>5 minutes (300 seconds)</strong> from videos of any length—ideal for lecture explanations, sports highlights, podcast soundbites, or archived stream moments.</p>
+        <p>Unlike clippers that lock HD behind a paid tier, YTCuttr includes <strong>no 360p paywall</strong>: fetch native 1080p Full HD, 1440p, and <strong>4K (2160p / 3840&times;2160)</strong> streams at 60fps (H.264, VP9, or AV1 muxed cleanly with AAC audio) ready for editing timelines in <strong>Premiere Pro, DaVinci Resolve, Final Cut Pro, and CapCut</strong>.</p>
         <p>Need a complete Short or full public video (up to 30 minutes) without setting timestamps? Use our dedicated <a href="/youtube-shorts-downloader/" style="color:var(--red);font-weight:600;text-decoration:underline;">Shorts &amp; Full Video Downloader</a>. Want WAV, FLAC, or 320kbps MP3 audio? Switch to our <a href="/youtube-audio-cutter/" style="color:var(--red);font-weight:600;text-decoration:underline;">YouTube Audio Cutter</a>.</p>
         <p><em>&#9888;&#65039; Personal Use Notice: YTCuttr is intended for personal, non-commercial use only. Only trim and save clips from videos you own, have permission to reuse, or that carry an appropriate license such as Creative Commons.</em></p>
       </div>
@@ -2715,7 +2724,15 @@
             What video and audio qualities are supported?
             <span class="chev">&#9660;</span>
           </button>
-          <div class="faq-a">YTCuttr detects available resolutions for each video—typically 360p, 480p, 720p, and 1080p Full HD, plus 1440p or 4K when offered by the source video. You can also choose Audio Only (M4A) here or open our YouTube Audio Cutter for WAV, FLAC, and 320kbps MP3.</div>
+          <div class="faq-a">YTCuttr detects available resolutions for each video—typically 360p, 480p, 720p, and 1080p Full HD (including 60fps), plus 1440p or 4K (2160p / 3840x2160) when offered by the source video, with no 360p paywall and merged AAC audio. You can also choose Audio Only (M4A) here or open our YouTube Audio Cutter for WAV, FLAC, and 320kbps MP3.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Can I cut 4K (2160p) 60fps YouTube clips for Premiere Pro, DaVinci Resolve, or CapCut?
+            <span class="chev">&#9660;</span>
+          </button>
+          <div class="faq-a">Yes. When the creator uploaded in 2160p or 1440p (H.264, VP9, or AV1), YTCuttr fetches only your selected timestamp slice (up to 5 minutes / 500 MB) and muxes it with the original AAC audio track into a standard MP4 ready for Premiere Pro, DaVinci Resolve, Final Cut Pro, or CapCut.</div>
         </div>
 
         <div class="faq-item">
