@@ -2847,9 +2847,18 @@
             this.videoDurationSeconds = 600;
             this.isDurationEstimated = true;
           }
-          this.userAdjusted = false;
-          this.startSeconds = 0;
-          this.endSeconds = this.videoDurationSeconds;
+          const p = new URLSearchParams(window.location.search);
+          const ps = p.get('start') ? parseTimeString(p.get('start')) : null;
+          const pe = p.get('end') ? parseTimeString(p.get('end')) : null;
+          if (ps !== null && pe !== null && pe > ps) {
+            this.userAdjusted = true;
+            this.startSeconds = Math.max(0, Math.min(ps, this.videoDurationSeconds - 1));
+            this.endSeconds = Math.max(this.startSeconds + 1, Math.min(pe, this.videoDurationSeconds));
+          } else {
+            this.userAdjusted = false;
+            this.startSeconds = 0;
+            this.endSeconds = this.videoDurationSeconds;
+          }
           this.syncAll(true);
           updateTimelineTicks(this.videoDurationSeconds);
         },

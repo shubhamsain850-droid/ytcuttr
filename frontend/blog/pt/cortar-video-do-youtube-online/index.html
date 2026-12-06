@@ -163,6 +163,7 @@
     footer a { color: var(--text); text-decoration: none; margin: 0 8px; }
     .footer-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
   </style>
+  <link rel="stylesheet" href="/blog/blog-tool.css">
 </head>
 <body>
   <nav>
@@ -185,6 +186,46 @@
       <h1>Como Cortar Parte de um Vídeo do YouTube Online Sem Baixar Tudo</h1>
       <div class="article-meta">Equipe YTCuttr • Atualizado em 6 de dezembro de 2026 • 4 min de leitura</div>
     </header>
+
+    <section class="blog-tool-box" id="blog-tool-box" data-err-msg="Por favor, cole um link válido do YouTube." aria-label="Quick Tool Launcher">
+      <form action="/" method="get" onsubmit="return btSubmit(event)">
+        <div class="bt-row">
+          <div class="bt-input-wrap">
+            <input type="url" name="url" class="bt-url-input" placeholder="Cole o link do YouTube aqui (youtube.com/watch?v=...)" aria-label="YouTube URL" autocomplete="off" spellcheck="false" required>
+          </div>
+          <button type="submit" class="bt-submit-btn">✂️ Cortar Clipe MP4 &rarr;</button>
+        </div>
+      <div class="bt-controls">
+        <div class="bt-ts-group">
+          <label for="bt-start">Início</label>
+          <div class="bt-ts-bar">
+            <button type="button" class="bt-jump" onclick="btNudge('start',-5)">-5s</button>
+            <button type="button" class="bt-jump" onclick="btNudge('start',-1)">-1s</button>
+            <input id="bt-start" type="text" name="start" class="bt-ts-input" value="00:00:00" maxlength="8" aria-label="Start Time">
+            <button type="button" class="bt-jump" onclick="btNudge('start',1)">+1s</button>
+            <button type="button" class="bt-jump" onclick="btNudge('start',5)">+5s</button>
+          </div>
+        </div>
+        <div class="bt-ts-group">
+          <label for="bt-end">Fim</label>
+          <div class="bt-ts-bar">
+            <button type="button" class="bt-jump" onclick="btNudge('end',-5)">-5s</button>
+            <button type="button" class="bt-jump" onclick="btNudge('end',-1)">-1s</button>
+            <input id="bt-end" type="text" name="end" class="bt-ts-input" value="00:00:30" maxlength="8" aria-label="End Time">
+            <button type="button" class="bt-jump" onclick="btNudge('end',1)">+1s</button>
+            <button type="button" class="bt-jump" onclick="btNudge('end',5)">+5s</button>
+          </div>
+        </div>
+        <div class="bt-actions">
+          <button type="button" class="bt-preview-btn" onclick="btPreview('start')">▶ Prévia</button>
+          <button type="button" class="bt-jump" onclick="btPreview('start')">↺ Ir ao Início</button>
+          <button type="button" class="bt-jump" onclick="btPreview('end')">⏭ Ir ao Fim</button>
+        </div>
+      </div>
+        <div class="bt-err" role="alert"></div>
+        <div class="bt-preview-wrap"><iframe title="YouTube Clip Preview" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+      </form>
+    </section>
 
     <article class="article-body">
       <div class="tldr-box">
@@ -258,5 +299,6 @@
     </div>
     <p style="margin-top:12px;">&copy; 2026 YTCuttr. Todos os direitos reservados.</p>
   </footer>
+  <script src="/blog/blog-tool.js" defer></script>
 </body>
 </html>

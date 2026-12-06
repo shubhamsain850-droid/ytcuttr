@@ -167,6 +167,7 @@
     footer a { color: var(--text); text-decoration: none; margin: 0 8px; }
     .footer-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
   </style>
+  <link rel="stylesheet" href="/blog/blog-tool.css">
 </head>
 <body>
   <nav>
@@ -189,6 +190,25 @@
       <h1>How to Save YouTube Shorts to iPhone Camera Roll &amp; Android Gallery</h1>
       <div class="article-meta">Published by YTCuttr Team &bull; Updated December 6, 2026 &bull; 5 min read</div>
     </header>
+
+    <section class="blog-tool-box" id="blog-tool-box" data-err-msg="Please paste a valid YouTube link first." aria-label="Quick Tool Launcher">
+      <form action="/youtube-shorts-downloader/" method="get" onsubmit="return btSubmit(event)">
+        <div class="bt-row">
+          <div class="bt-input-wrap">
+            <input type="url" name="url" class="bt-url-input" placeholder="Paste YouTube Shorts or Video URL here..." aria-label="YouTube URL" autocomplete="off" spellcheck="false" required>
+          </div>
+          <button type="submit" class="bt-submit-btn">⚡ Get 1080p MP4 &rarr;</button>
+        </div>
+      <div class="bt-chips" style="align-items:center;">
+        <button type="button" class="bt-preview-btn" onclick="btPreview('start')">▶ Preview</button>
+        <span class="bt-chip active">1080p MP4</span>
+        <span class="bt-chip">720p HD</span>
+        <span class="bt-chip">Audio M4A</span>
+      </div>
+        <div class="bt-err" role="alert"></div>
+        <div class="bt-preview-wrap"><iframe title="YouTube Clip Preview" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+      </form>
+    </section>
 
     <article class="article-body">
       <div class="tldr-box">
@@ -271,5 +291,6 @@
     </div>
     <p style="margin-top:12px;">&copy; 2026 YTCuttr. All rights reserved.</p>
   </footer>
+  <script src="/blog/blog-tool.js" defer></script>
 </body>
 </html>

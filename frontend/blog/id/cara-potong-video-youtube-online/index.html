@@ -163,6 +163,7 @@
     footer a { color: var(--text); text-decoration: none; margin: 0 8px; }
     .footer-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
   </style>
+  <link rel="stylesheet" href="/blog/blog-tool.css">
 </head>
 <body>
   <nav>
@@ -185,6 +186,46 @@
       <h1>Cara Potong Video YouTube Online Sesuai Menit Tanpa Download Penuh</h1>
       <div class="article-meta">Tim YTCuttr • Diperbarui 6 Desember 2026 • 4 mnt baca</div>
     </header>
+
+    <section class="blog-tool-box" id="blog-tool-box" data-err-msg="Silakan tempel link YouTube yang valid terlebih dahulu." aria-label="Quick Tool Launcher">
+      <form action="/" method="get" onsubmit="return btSubmit(event)">
+        <div class="bt-row">
+          <div class="bt-input-wrap">
+            <input type="url" name="url" class="bt-url-input" placeholder="Tempel link YouTube di sini (youtube.com/watch?v=...)" aria-label="YouTube URL" autocomplete="off" spellcheck="false" required>
+          </div>
+          <button type="submit" class="bt-submit-btn">✂️ Potong Klip MP4 &rarr;</button>
+        </div>
+      <div class="bt-controls">
+        <div class="bt-ts-group">
+          <label for="bt-start">Mulai</label>
+          <div class="bt-ts-bar">
+            <button type="button" class="bt-jump" onclick="btNudge('start',-5)">-5s</button>
+            <button type="button" class="bt-jump" onclick="btNudge('start',-1)">-1s</button>
+            <input id="bt-start" type="text" name="start" class="bt-ts-input" value="00:00:00" maxlength="8" aria-label="Start Time">
+            <button type="button" class="bt-jump" onclick="btNudge('start',1)">+1s</button>
+            <button type="button" class="bt-jump" onclick="btNudge('start',5)">+5s</button>
+          </div>
+        </div>
+        <div class="bt-ts-group">
+          <label for="bt-end">Selesai</label>
+          <div class="bt-ts-bar">
+            <button type="button" class="bt-jump" onclick="btNudge('end',-5)">-5s</button>
+            <button type="button" class="bt-jump" onclick="btNudge('end',-1)">-1s</button>
+            <input id="bt-end" type="text" name="end" class="bt-ts-input" value="00:00:30" maxlength="8" aria-label="End Time">
+            <button type="button" class="bt-jump" onclick="btNudge('end',1)">+1s</button>
+            <button type="button" class="bt-jump" onclick="btNudge('end',5)">+5s</button>
+          </div>
+        </div>
+        <div class="bt-actions">
+          <button type="button" class="bt-preview-btn" onclick="btPreview('start')">▶ Pratinjau</button>
+          <button type="button" class="bt-jump" onclick="btPreview('start')">↺ Ke Awal</button>
+          <button type="button" class="bt-jump" onclick="btPreview('end')">⏭ Ke Akhir</button>
+        </div>
+      </div>
+        <div class="bt-err" role="alert"></div>
+        <div class="bt-preview-wrap"><iframe title="YouTube Clip Preview" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+      </form>
+    </section>
 
     <article class="article-body">
       <div class="tldr-box">
@@ -257,5 +298,6 @@
     </div>
     <p style="margin-top:12px;">&copy; 2026 YTCuttr. Hak cipta dilindungi.</p>
   </footer>
+  <script src="/blog/blog-tool.js" defer></script>
 </body>
 </html>

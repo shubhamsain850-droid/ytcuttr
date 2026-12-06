@@ -3450,12 +3450,21 @@
       // Mount Official YouTube Player with exact duration & seek capability
       initYouTubePlayer(data.videoId);
 
-      // Reset timestamps & slider (default 00:00:00 -> 00:01:00)
+      // Reset timestamps & slider (or prefill from ?start=&end= URL params)
       const sliderDur = data.durationSec > 0 ? data.durationSec : 180;
       initTimelineScrubber();
       updateTimelineTicks(sliderDur);
-      currentStartSec = 0;
-      currentEndSec = Math.min(sliderDur, 60);
+      const qParams = new URLSearchParams(window.location.search);
+      const qs = qParams.get('start') ? parseHmsToSeconds(qParams.get('start')) : null;
+      const qe = qParams.get('end') ? parseHmsToSeconds(qParams.get('end')) : null;
+      if (qs !== null && qe !== null && qe > qs) {
+        userAdjustedAudio = true;
+        currentStartSec = Math.max(0, Math.min(qs, sliderDur - 1));
+        currentEndSec = Math.max(currentStartSec + 1, Math.min(qe, sliderDur));
+      } else {
+        currentStartSec = 0;
+        currentEndSec = Math.min(sliderDur, 60);
+      }
       document.getElementById('start-time-input').value = '00:00:00';
       document.getElementById('end-time-input').value = formatSecondsToHms(currentEndSec);
       updateTimelineHandles(currentStartSec, currentEndSec, sliderDur);
