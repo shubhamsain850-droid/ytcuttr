@@ -3,111 +3,127 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Cut a YouTube Clip Under 10MB for Discord | YTCuttr</title>
-  <meta name="description" content="Learn how to trim short YouTube clips to fit Discord's 10MB standard file limit (and 50MB/500MB Nitro tiers) using timestamp cutting and 360p-720p math.">
+  <title>Cut a YouTube Clip Under 10MB for Discord (No Nitro Guide) | YTCuttr</title>
+  <meta name="description" content="Trim short YouTube clips to fit Discord's 10MB free upload limit (and 50MB/500MB Nitro tiers) using timestamp cutting, 480p vs 720p bitrate math, and mobile steps.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://ytcuttr.com/blog/cut-youtube-video-for-discord-size-limit/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ytcuttr.com/blog/cut-youtube-video-for-discord-size-limit/">
-  <meta property="og:title" content="Cut a YouTube Clip Under 10MB for Discord | YTCuttr">
-  <meta property="og:description" content="Learn how to trim short YouTube clips to fit Discord's 10MB standard file limit (and 50MB/500MB Nitro tiers) using timestamp cutting and 360p-720p math.">
+  <meta property="og:title" content="Cut a YouTube Clip Under 10MB for Discord (No Nitro Guide) | YTCuttr">
+  <meta property="og:description" content="Trim short YouTube clips to fit Discord's 10MB free upload limit (and 50MB/500MB Nitro tiers) using timestamp cutting, 480p vs 720p bitrate math, and mobile steps.">
   <meta property="og:image" content="https://ytcuttr.com/img/feat_clip.png">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Cut a YouTube Clip Under 10MB for Discord | YTCuttr">
-  <meta name="twitter:description" content="Learn how to trim short YouTube clips to fit Discord's 10MB standard file limit (and 50MB/500MB Nitro tiers) using timestamp cutting and 360p-720p math.">
+  <meta name="twitter:title" content="Cut a YouTube Clip Under 10MB for Discord (No Nitro Guide) | YTCuttr">
+  <meta name="twitter:description" content="Trim short YouTube clips to fit Discord's 10MB free upload limit (and 50MB/500MB Nitro tiers) using timestamp cutting, 480p vs 720p bitrate math, and mobile steps.">
   <meta name="twitter:image" content="https://ytcuttr.com/img/feat_clip.png">
 
   <!-- Schema BlogPosting -->
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "How to Cut a YouTube Clip Under 10MB for Discord (2026 Guide)",
-  "description": "Learn how to trim short YouTube clips to fit Discord's 10MB standard file limit (and 50MB/500MB Nitro tiers) using timestamp cutting and 360p-720p math.",
-  "image": "https://ytcuttr.com/img/feat_clip.png",
-  "author": {
-    "@type": "Organization",
-    "name": "YTCuttr Team",
-    "url": "https://ytcuttr.com/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "YTCuttr",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://ytcuttr.com/favicon.svg"
-    }
-  },
-  "datePublished": "2026-12-06",
-  "dateModified": "2026-12-06",
-  "mainEntityOfPage": "https://ytcuttr.com/blog/cut-youtube-video-for-discord-size-limit/"
-}
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "How to Cut a YouTube Clip Under 10MB for Discord (No Nitro Guide)",
+    "description": "Trim short YouTube clips to fit Discord's 10MB free upload limit (and 50MB/500MB Nitro tiers) using timestamp cutting, 480p vs 720p bitrate math, and mobile steps.",
+    "image": "https://ytcuttr.com/img/feat_clip.png",
+    "author": {
+      "@type": "Organization",
+      "name": "YTCuttr Team",
+      "url": "https://ytcuttr.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "YTCuttr",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://ytcuttr.com/favicon.svg"
+      }
+    },
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "mainEntityOfPage": "https://ytcuttr.com/blog/cut-youtube-video-for-discord-size-limit/"
+  }
   </script>
 
   <!-- Schema BreadcrumbList -->
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://ytcuttr.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Blog",
-      "item": "https://ytcuttr.com/blog/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Cut YouTube Clips for Discord",
-      "item": "https://ytcuttr.com/blog/cut-youtube-video-for-discord-size-limit/"
-    }
-  ]
-}
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://ytcuttr.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://ytcuttr.com/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Cut YouTube Clips for Discord",
+        "item": "https://ytcuttr.com/blog/cut-youtube-video-for-discord-size-limit/"
+      }
+    ]
+  }
   </script>
 
   <!-- Schema FAQPage -->
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How long can a 720p YouTube clip be to stay under Discord's 10MB limit?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "At standard YouTube 720p bitrates, a 15-to-20-second MP4 clip typically lands around 5 to 9 MB. Dropping to 480p stretches that budget to roughly 30 to 45 seconds under 10 MB."
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How long can a 720p YouTube clip be to stay under Discord's 10MB limit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "At typical YouTube H.264 720p bitrates (2 to 3.5 Mbps), a 15-to-22-second MP4 clip usually lands between 5 MB and 9.5 MB. Dropping to 480p stretches that budget to roughly 25 to 45 seconds under 10 MB."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did my 1080p YouTube clip get rejected by Discord without Nitro?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1080p60 gaming or fast-action YouTube streams use roughly 4 to 8 Mbps, so even a 20-second clip can pass Discord's 10 MB standard cap. Exporting at 480p or 720p—or trimming 5 seconds off—brings it back under 10 MB."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why upload an MP4 instead of pasting the YouTube link into Discord?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "YouTube embeds show the full video title, thumbnail, and watch progress bar outside your exact moment, and can become unavailable if deleted later. A trimmed MP4 auto-plays only your exact punchline inside chat."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I post a full YouTube Short directly to Discord without Nitro?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A 10-to-20-second Short saved in 480p or 720p via our Shorts & Full Video page often fits under 10 MB, whereas 45-to-60-second 1080p Shorts regularly exceed 10 MB unless trimmed shorter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if my trimmed Discord clip is 11 MB or 12 MB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Drop one quality step (1080p to 720p, or 720p to 480p) on YTCuttr or shave 3 to 5 seconds off the start or end timestamp. If audio is all you need, export a small 320kbps MP3 or M4A instead."
+        }
       }
-    },
-    {
-      "@type": "Question",
-      "name": "Why did my 1080p clip get rejected by Discord?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "1080p60 gameplay or high-motion footage uses roughly 4 to 8 Mbps, so even a 25-second 1080p clip can pass 10 MB. Selecting 480p or 720p or shortening the clip keeps it under Discord's standard cap."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I post a full YouTube Short directly to Discord without Nitro?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A short 15-to-25-second Short saved in 720p via our Full Video & Shorts tool usually fits under 10 MB, while 45-to-60-second 1080p Shorts often exceed 10 MB without Nitro."
-      }
-    }
-  ]
-}
+    ]
+  }
   </script>
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -115,51 +131,66 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root { --red: #e63030; --bg: #f8fafc; --white: #ffffff; --border: #e2e8f0; --text: #0f172a; --text-soft: #334155; --muted: #64748b; --subtle: #f1f5f9; --sans: 'Inter', sans-serif; --display: 'Plus Jakarta Sans', var(--sans); --radius: 12px; --radius-pill: 9999px; --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05); --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.08); }
+    html, body { overflow-x: clip; }
     body { font-family: var(--sans); background-color: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; display: flex; flex-direction: column; }
     nav { background: rgba(255, 255, 255, 0.95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; backdrop-filter: blur(8px); }
-    .nav-inner { max-width: 900px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .logo { font-family: var(--display); font-size: 22px; font-weight: 800; color: var(--text); text-decoration: none; }
+    .nav-inner { max-width: 900px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .logo { font-family: var(--display); font-size: 21px; font-weight: 800; color: var(--text); text-decoration: none; white-space: nowrap; }
     .logo span { color: var(--red); }
-    .nav-right { display: flex; align-items: center; gap: 16px; }
-    .nav-link { font-size: 13.5px; font-weight: 600; color: var(--text-soft); text-decoration: none; }
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .nav-link { font-size: 13.5px; font-weight: 600; color: var(--text-soft); text-decoration: none; white-space: nowrap; }
     .nav-link:hover { color: var(--red); }
-    .btn-nav-tool { background: var(--red); color: var(--white); padding: 7px 18px; border-radius: var(--radius-pill); font-weight: 700; font-size: 13.5px; text-decoration: none; }
-    .article-wrap { max-width: 820px; margin: 36px auto; padding: 0 20px; width: 100%; }
-    .breadcrumbs { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .btn-nav-tool { background: var(--red); color: var(--white); padding: 7px 16px; border-radius: var(--radius-pill); font-weight: 700; font-size: 13px; text-decoration: none; white-space: nowrap; }
+    .article-wrap { max-width: 820px; margin: 24px auto 36px; padding: 0 20px; width: 100%; }
+    .breadcrumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
     .breadcrumbs a { color: var(--text-soft); text-decoration: none; font-weight: 600; }
-    .article-header { margin-bottom: 28px; }
-    .article-tag { display: inline-block; background: #fee2e2; color: var(--red); font-size: 12.5px; font-weight: 700; padding: 4px 12px; border-radius: var(--radius-pill); margin-bottom: 12px; }
-    h1 { font-family: var(--display); font-size: clamp(26px, 4vw, 38px); font-weight: 800; line-height: 1.25; color: var(--text); margin-bottom: 12px; }
-    .article-meta { font-size: 13.5px; color: var(--muted); }
-    .article-body { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow-sm); }
-    @media (max-width: 640px) { .article-body { padding: 20px; } }
-    .tldr-box { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--red); border-radius: 8px; padding: 18px 20px; margin-bottom: 26px; font-size: 14.5px; }
-    .tldr-box strong.tldr-title { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--red); margin-bottom: 6px; }
-    .article-body h2 { font-size: 22px; font-weight: 800; margin: 30px 0 12px; color: var(--text); }
-    .article-body p { font-size: 15.5px; color: var(--text-soft); margin-bottom: 16px; }
-    .article-body ul, .article-body ol { margin: 0 0 20px 24px; color: var(--text-soft); font-size: 15.5px; }
-    .article-body li { margin-bottom: 8px; }
+    .article-header { margin-bottom: 16px; }
+    .article-tag { display: inline-block; background: #fee2e2; color: var(--red); font-size: 12px; font-weight: 700; padding: 3px 11px; border-radius: var(--radius-pill); margin-bottom: 8px; }
+    h1 { font-family: var(--display); font-size: clamp(23px, 4vw, 36px); font-weight: 800; line-height: 1.24; color: var(--text); margin-bottom: 8px; }
+    .article-meta { font-size: 13px; color: var(--muted); }
+    .article-body { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow-sm); }
+    .tldr-box { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--red); border-radius: 8px; padding: 16px 18px; margin-bottom: 24px; font-size: 14.5px; color: var(--text-soft); }
+    .tldr-box strong.tldr-title { display: block; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--red); margin-bottom: 5px; }
+    .article-body h2 { font-size: 21px; font-weight: 800; margin: 28px 0 12px; color: var(--text); line-height: 1.3; }
+    .article-body h3 { font-size: 17px; font-weight: 700; margin: 20px 0 8px; color: var(--text); }
+    .article-body p { font-size: 15.5px; color: var(--text-soft); margin-bottom: 15px; overflow-wrap: anywhere; }
+    .article-body ul, .article-body ol { margin: 0 0 18px 22px; color: var(--text-soft); font-size: 15.5px; }
+    .article-body li { margin-bottom: 8px; overflow-wrap: anywhere; }
     .article-body a { color: var(--red); font-weight: 600; text-decoration: none; }
     .article-body a:hover { text-decoration: underline; }
-    .tip-box { background: #eff6ff; border-left: 4px solid #3b82f6; border-radius: 6px; padding: 16px 20px; margin: 24px 0; font-size: 14.5px; color: #1e3a8a; }
-    .table-wrap { overflow-x: auto; margin: 24px 0; }
+    .article-body code { background: var(--subtle); padding: 2px 6px; border-radius: 5px; font-size: 0.9em; word-break: break-word; }
+    .tip-box { background: #eff6ff; border-left: 4px solid #3b82f6; border-radius: 6px; padding: 15px 18px; margin: 22px 0; font-size: 14.5px; color: #1e3a8a; }
+    .warn-box { background: #fffbeb; border-left: 4px solid #f59e0b; border-radius: 6px; padding: 15px 18px; margin: 22px 0; font-size: 14.5px; color: #78350f; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 22px 0; border: 1px solid var(--border); border-radius: 8px; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
-    th, td { padding: 12px 14px; border: 1px solid var(--border); }
-    th { background: var(--subtle); font-weight: 700; }
+    th, td { padding: 11px 13px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+    th:last-child, td:last-child { border-right: none; }
+    tr:last-child td { border-bottom: none; }
+    th { background: var(--subtle); font-weight: 700; white-space: nowrap; }
     .faq-block { border-top: 1px solid var(--border); margin-top: 28px; padding-top: 10px; }
     .faq-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
     .faq-item h3 { margin: 0 0 6px; font-size: 16px; }
     .faq-item p { margin: 0; font-size: 14.5px; }
-    .cta-card { background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); border: 1.5px solid #fecaca; border-radius: var(--radius); padding: 24px; text-align: center; margin: 32px 0 24px; }
+    .cta-card { background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%); border: 1.5px solid #fecaca; border-radius: var(--radius); padding: 22px; text-align: center; margin: 28px 0 22px; }
     .cta-card h3 { font-size: 18px; font-weight: 800; margin: 0 0 8px; }
-    .cta-card p { margin-bottom: 12px; }
-    .btn-cta { display: inline-block; background: var(--red); color: var(--white) !important; font-weight: 700; padding: 11px 26px; border-radius: var(--radius-pill); text-decoration: none !important; box-shadow: var(--shadow-md); }
-    .related-box { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border); }
-    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+    .cta-card p { margin-bottom: 14px; }
+    .btn-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; background: var(--red); color: var(--white) !important; font-weight: 700; padding: 10px 24px; border-radius: var(--radius-pill); text-decoration: none !important; box-shadow: var(--shadow-md); }
+    .related-box { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
     .related-link { display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text) !important; font-size: 14px; font-weight: 600; }
-    footer { background: var(--white); border-top: 1px solid var(--border); padding: 28px 20px; text-align: center; margin-top: auto; font-size: 13px; color: var(--muted); }
-    footer a { color: var(--text); text-decoration: none; margin: 0 8px; }
-    .footer-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    footer { background: var(--white); border-top: 1px solid var(--border); padding: 26px 16px; text-align: center; margin-top: auto; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--text); text-decoration: none; margin: 0 6px; }
+    .footer-links { display: flex; justify-content: center; gap: 10px 14px; flex-wrap: wrap; }
+    @media (max-width: 640px) {
+      .nav-inner { padding: 10px 14px; }
+      .logo { font-size: 19px; }
+      .btn-nav-tool { padding: 6px 12px; font-size: 12.5px; }
+      .article-wrap { margin: 14px auto 28px; padding: 0 14px; }
+      .article-body { padding: 18px 15px; }
+      .article-body h2 { font-size: 19px; margin-top: 24px; }
+      .related-grid { grid-template-columns: 1fr; }
+      th, td { padding: 9px 10px; font-size: 13px; }
+    }
   </style>
   <link rel="stylesheet" href="/blog/blog-tool.css">
 </head>
@@ -169,7 +200,7 @@
       <a href="/" class="logo">YT<span>Cuttr</span></a>
       <div class="nav-right">
         <a href="/blog/" class="nav-link">All Guides</a>
-        <a href="/" class="btn-nav-tool">Open Clip Cutter</a>
+        <a href="/" class="btn-nav-tool">Clip Cutter</a>
       </div>
     </div>
   </nav>
@@ -181,45 +212,56 @@
 
     <header class="article-header">
       <span class="article-tag">Discord &amp; Sharing</span>
-      <h1>How to Cut a YouTube Clip Under 10MB for Discord (2026 Guide)</h1>
-      <div class="article-meta">Published by YTCuttr Team &bull; Updated December 6, 2026 &bull; 5 min read</div>
+      <h1>How to Cut a YouTube Clip Under 10MB for Discord (No Nitro Guide)</h1>
+      <div class="article-meta">Published by YTCuttr Team &bull; Updated December 6, 2026 &bull; 6 min read</div>
     </header>
 
-    <section class="blog-tool-box" id="blog-tool-box" data-err-msg="Please paste a valid YouTube link first." aria-label="Quick Tool Launcher">
+    <section class="blog-tool-box" id="blog-tool-box" data-err-msg="Please paste a valid YouTube link first." aria-label="YTCuttr Discord Clip Cutter">
+      <div class="bt-head">
+        <span class="bt-head-title">&#9986;&#65039; YTCuttr Clip Cutter &mdash; Discord Size Helper</span>
+        <span class="bt-head-badge">MP4 &bull; 360p / 480p / 720p</span>
+      </div>
       <form action="/" method="get" onsubmit="return btSubmit(event)">
         <div class="bt-row">
           <div class="bt-input-wrap">
             <input type="url" name="url" class="bt-url-input" placeholder="Paste YouTube URL (e.g. https://www.youtube.com/watch?v=...)" aria-label="YouTube URL" autocomplete="off" spellcheck="false" required>
           </div>
-          <button type="submit" class="bt-submit-btn">✂️ Cut &amp; Save MP4 &rarr;</button>
+          <button type="submit" class="bt-submit-btn">&#9986;&#65039; Cut &amp; Save MP4 &rarr;</button>
         </div>
-      <div class="bt-controls">
-        <div class="bt-ts-group">
-          <label for="bt-start">Start Time</label>
-          <div class="bt-ts-bar">
-            <button type="button" class="bt-jump" onclick="btNudge('start',-5)">-5s</button>
-            <button type="button" class="bt-jump" onclick="btNudge('start',-1)">-1s</button>
-            <input id="bt-start" type="text" name="start" class="bt-ts-input" value="00:00:00" maxlength="8" aria-label="Start Time">
-            <button type="button" class="bt-jump" onclick="btNudge('start',1)">+1s</button>
-            <button type="button" class="bt-jump" onclick="btNudge('start',5)">+5s</button>
+        <div class="bt-presets">
+          <span class="bt-chip-label">Quick presets:</span>
+          <button type="button" class="bt-chip active" onclick="btApplyRange(0, 18, this)">720p &lt;10MB (18s)</button>
+          <button type="button" class="bt-chip" onclick="btApplyRange(0, 35, this)">480p Safe (35s)</button>
+          <button type="button" class="bt-chip" onclick="btApplyRange(0, 60, this)">Nitro 50MB (1m)</button>
+        </div>
+        <div class="bt-controls">
+          <div class="bt-ts-group">
+            <label for="bt-start">Start Time</label>
+            <div class="bt-ts-bar">
+              <button type="button" class="bt-jump" onclick="btNudge('start',-5)">-5s</button>
+              <button type="button" class="bt-jump" onclick="btNudge('start',-1)">-1s</button>
+              <input id="bt-start" type="text" name="start" class="bt-ts-input" value="00:00:00" maxlength="8" aria-label="Start Time">
+              <button type="button" class="bt-jump" onclick="btNudge('start',1)">+1s</button>
+              <button type="button" class="bt-jump" onclick="btNudge('start',5)">+5s</button>
+            </div>
+          </div>
+          <div class="bt-ts-group">
+            <label for="bt-end">End Time</label>
+            <div class="bt-ts-bar">
+              <button type="button" class="bt-jump" onclick="btNudge('end',-5)">-5s</button>
+              <button type="button" class="bt-jump" onclick="btNudge('end',-1)">-1s</button>
+              <input id="bt-end" type="text" name="end" class="bt-ts-input" value="00:00:18" maxlength="8" aria-label="End Time">
+              <button type="button" class="bt-jump" onclick="btNudge('end',1)">+1s</button>
+              <button type="button" class="bt-jump" onclick="btNudge('end',5)">+5s</button>
+            </div>
+          </div>
+          <div class="bt-actions">
+            <button type="button" class="bt-preview-btn" onclick="btPreview('start')">&#9654; Preview</button>
+            <button type="button" class="bt-jump" onclick="btPreview('start')">&#8634; Start</button>
+            <button type="button" class="bt-jump" onclick="btPreview('end')">&#9197; End</button>
           </div>
         </div>
-        <div class="bt-ts-group">
-          <label for="bt-end">End Time</label>
-          <div class="bt-ts-bar">
-            <button type="button" class="bt-jump" onclick="btNudge('end',-5)">-5s</button>
-            <button type="button" class="bt-jump" onclick="btNudge('end',-1)">-1s</button>
-            <input id="bt-end" type="text" name="end" class="bt-ts-input" value="00:00:30" maxlength="8" aria-label="End Time">
-            <button type="button" class="bt-jump" onclick="btNudge('end',1)">+1s</button>
-            <button type="button" class="bt-jump" onclick="btNudge('end',5)">+5s</button>
-          </div>
-        </div>
-        <div class="bt-actions">
-          <button type="button" class="bt-preview-btn" onclick="btPreview('start')">▶ Preview</button>
-          <button type="button" class="bt-jump" onclick="btPreview('start')">↺ Jump Start</button>
-          <button type="button" class="bt-jump" onclick="btPreview('end')">⏭ Jump End</button>
-        </div>
-      </div>
+        <p class="bt-helper-note">Tip: After launching, pick <strong>480p</strong> (up to ~35s) or <strong>720p</strong> (up to ~20s) on YTCuttr so your exported MP4 stays below Discord&rsquo;s 10 MB free limit.</p>
         <div class="bt-err" role="alert"></div>
         <div class="bt-preview-wrap"><iframe title="YouTube Clip Preview" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
       </form>
@@ -227,91 +269,139 @@
 
     <article class="article-body">
       <div class="tldr-box">
-        <strong class="tldr-title">Discord Size Rule</strong>
-        Standard Discord accounts cap file uploads at <strong>10 MB</strong> (Nitro Basic allows 50 MB, full Nitro allows 500 MB). Instead of compressing a long download in desktop software, trim a <strong>15-to-35-second slice</strong> on <a href="/">YTCuttr Clip Cutter</a> at <strong>480p or 720p</strong> so the exported MP4 lands naturally under 10 MB.
+        <strong class="tldr-title">Discord Size Rule (2026)</strong>
+        Free Discord accounts cap uploads at <strong>10 MB</strong> (Nitro Basic raises it to <strong>50 MB</strong>, and full Nitro allows <strong>500 MB</strong>). Instead of downloading a full video and re-encoding it inside desktop compressors like HandBrake, slice just <strong>15 to 35 seconds</strong> with the YTCuttr launcher above and export at <strong>480p or 720p MP4</strong>.
       </div>
 
       <p>
-        Dropping a clean MP4 directly inside a Discord channel plays inline with zero external redirects—unlike pasting a raw YouTube link when you only want friends to see an 18-second highlight. The catch is Discord&rsquo;s <strong>10 MB free upload limit</strong>, which blocks full downloads and bloated 1080p exports.
+        Anyone who drops clips in Discord channels knows the dreaded <em>&ldquo;Your files are too powerful&rdquo;</em> popup. You only wanted friends to see an 18-second gaming clutch, podcast roast, or tutorial tip, yet downloading a whole 1080p YouTube video produces a massive file that Discord refuses unless you pay for Nitro.
       </p>
       <p>
-        With <a href="/">YTCuttr&rsquo;s Clip Cutter</a>, you trim only the exact seconds you need before exporting, letting you control file size via <strong>clip duration + resolution</strong> right in your browser.
+        Why not just paste the YouTube URL? While pasting a link embeds YouTube&rsquo;s player, an uploaded MP4 auto-plays silently or with one tap right inside Discord&rsquo;s native chat feed, never reveals the video&rsquo;s thumbnail spoiler, and keeps working even if the channel privates the video later. With <a href="/">YTCuttr Clip Cutter</a>, you control file size at the source using <strong>exact clip length + resolution selection</strong>.
       </p>
 
-      <h2>Discord Upload Tiers &amp; Recommended Clip Settings</h2>
+      <h2>Discord Upload Limits vs. YouTube Bitrate Math</h2>
+      <p>
+        File size equals <strong>duration &times; bitrate</strong>. YouTube uses variable bitrate (VBR), meaning a calm podcast talking-head shot takes far fewer megabytes per second than 1080p 60fps Valorant or Rocket League gameplay filled with particles and fast camera pans.
+      </p>
+
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Discord Tier</th>
               <th>Upload Cap</th>
-              <th>Safe Clip Duration</th>
-              <th>Best YTCuttr Quality</th>
+              <th>Safe 720p / 480p Length</th>
+              <th>Recommended YTCuttr Pick</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Standard (No Nitro)</strong></td>
               <td>10 MB</td>
-              <td>10 &ndash; 25 sec (720p) / 20 &ndash; 45 sec (480p)</td>
-              <td>480p or 720p MP4</td>
+              <td>10 &ndash; 22s (720p) &bull; 25 &ndash; 45s (480p)</td>
+              <td><strong>480p MP4</strong> or short <strong>720p</strong></td>
+            </tr>
+            <tr>
+              <td><strong>360p Low-Bandwidth</strong></td>
+              <td>10 MB</td>
+              <td>45 &ndash; 90s (talking head / static)</td>
+              <td><strong>360p MP4</strong> for long quotes</td>
             </tr>
             <tr>
               <td><strong>Nitro Basic</strong></td>
               <td>50 MB</td>
-              <td>45 &ndash; 120 sec</td>
-              <td>720p or 1080p MP4</td>
+              <td>45s &ndash; 2 min</td>
+              <td><strong>720p</strong> or <strong>1080p MP4</strong></td>
             </tr>
             <tr>
               <td><strong>Discord Nitro</strong></td>
               <td>500 MB</td>
               <td>Up to 5 min (YTCuttr max clip)</td>
-              <td>1080p 60fps or 1440p/4K MP4</td>
+              <td><strong>1080p 60fps</strong> or <strong>4K MP4</strong></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>How to Trim a Sub-10MB Clip for Discord</h2>
+      <div class="warn-box">
+        <strong>Why 1080p Clips Blow Past 10 MB So Easily:</strong> At 1080p60, action gameplay commonly averages 5&ndash;8 Mbps (~0.6&ndash;1 MB per second). Even an 18-second 1080p clip can hit 11&ndash;15 MB. Choosing <strong>720p or 480p MP4</strong> keeps captions crisp on mobile and desktop Discord chat while cutting file size in half or more.
+      </div>
+
+      <h2>Step-by-Step: Trim a Sub-10MB Clip on Phone or PC</h2>
       <ol>
-        <li>Copy the public YouTube video or archived stream URL and paste it into the <a href="/">YTCuttr Clip Cutter</a>.</li>
-        <li>Play the embedded preview to locate the punchline or play, then set <strong>Start</strong> and <strong>End</strong> timestamps 15&ndash;30 seconds apart.</li>
-        <li>Choose <strong>480p</strong> (for 25&ndash;45 second clips) or <strong>720p</strong> (for 10&ndash;20 second clips) and click <strong>Download Clip</strong>.</li>
-        <li>Check file size in your Downloads folder (if slightly over 10 MB, trim 5 seconds off or re-export one resolution tier lower) and drag into Discord.</li>
+        <li><strong>Copy the YouTube link:</strong> Copy any public YouTube video, Short, or archived stream URL from Chrome, Safari, or the YouTube mobile app.</li>
+        <li><strong>Pick a quick preset above:</strong> Paste the URL into the <a href="#blog-tool-box">Discord Clip Cutter launcher at the top</a>. Tap <strong>720p &lt;10MB (18s)</strong> for crisp short highlights, or <strong>480p Safe (35s)</strong> if you need half a minute of dialogue.</li>
+        <li><strong>Dial in exact seconds:</strong> Hit <strong>Preview</strong>, then tap <code>-1s / +1s</code> or <code>-5s / +5s</code> so the punchline starts right at <code>00:00</code> of your export—wasted dead air before a clip eats precious megabytes.</li>
+        <li><strong>Export in 480p or 720p:</strong> Click <strong>Cut &amp; Save MP4</strong> to launch the <a href="/">main Clip Cutter</a>, select <strong>480p</strong> or <strong>720p MP4</strong>, and save the merged H.264 + AAC file.</li>
+        <li><strong>Drop into Discord:</strong> Drag the file into Discord Desktop or tap <strong>+</strong> &rarr; <strong>Photos / Files</strong> on Discord Android or iOS. (On iPhone Safari, remember downloads land in the <strong>Files app &rarr; Downloads</strong> folder—you can attach directly from Files inside Discord without even moving it to Photos.)</li>
       </ol>
 
+      <h2>When You Need Over 60 Seconds Without Nitro</h2>
+      <p>
+        Sometimes a clip is 90 seconds long and dropping to 360p still crosses 10 MB. You have two clean zero-cost alternatives depending on whether people need to watch video or only hear the joke:
+      </p>
+      <ul>
+        <li><strong>Sound-only meme / Discord Soundboard:</strong> Open our <a href="/youtube-audio-cutter/">YouTube Audio Cutter</a> and export <strong>320k MP3</strong> or <strong>M4A</strong>. Even a full 2-minute audio bite fits easily under 5 MB. If you want an under-5-second soundboard clip, see our <a href="/blog/cut-sound-effects-meme-audio-from-youtube/">sound effects &amp; meme audio guide</a>.</li>
+        <li><strong>Instant Timestamp Link:</strong> Generate a clean `?t=` or start-end embed link with our <a href="/youtube-timestamp-link-generator/">Timestamp Link Generator</a> so everyone jumps straight to the scene without uploading a large file.</li>
+      </ul>
+
+      <h2>Troubleshooting: &ldquo;Your Files Are Too Powerful&rdquo; (Quick Fixes)</h2>
+      <h3>1. Your 20-second clip landed at 10.6 MB</h3>
+      <p>
+        High-motion scenes pack denser keyframes. Click back to <a href="/">YTCuttr</a>, trim 3 seconds of lead-in silence off the start, or drop one quality tier (720p &rarr; 480p). Since metadata is already cached, regenerating takes only seconds.
+      </p>
+
+      <h3>2. Uploaded MP4 plays only audio inside Discord iOS or Mac</h3>
+      <p>
+        Some generic downloaders wrap VP9 or AV1 video into `.mp4`, which Apple&rsquo;s Discord media player struggles to decode cleanly. YTCuttr explicitly prioritizes <strong>H.264 (AVC) + AAC</strong> MP4 muxing for 360p&ndash;1080p downloads so Discord Desktop, Android, and iPhone play both picture and sound natively.
+      </p>
+
+      <h3>3. YouTube Short exceeded 10 MB even at 25 seconds</h3>
+      <p>
+        Vertical 1080&times;1920 Shorts with rapid cuts or confetti overlays can hit 12&ndash;18 MB. Instead of using the full <a href="/youtube-shorts-downloader/">Shorts Downloader</a> at 1080p, run the Short URL through the <a href="/">Clip Cutter</a> and select <strong>720p</strong> or <strong>480p</strong>, which cuts file weight dramatically while looking sharp inside Discord&rsquo;s inline chat box.
+      </p>
+
       <div class="tip-box">
-        <strong>💡 Audio Meme Shortcut:</strong> If the moment is pure dialogue or a soundbite and doesn&rsquo;t need visuals, switch to our <a href="/youtube-audio-cutter/">YouTube Audio Cutter</a> and export a compact <strong>320kbps MP3 or M4A</strong>—even a 3-minute audio clip easily fits under Discord&rsquo;s 10 MB limit.
+        <strong>Pro Tip for Server Admins &amp; Memers:</strong> Keep a small &ldquo;Discord Clips&rdquo; folder of your favorite 10&ndash;15 second 480p/720p MP4 reactions. Under 10 MB clips upload almost instantly even on mobile 4G/5G connections.
       </div>
 
       <section class="faq-block">
         <h2>Frequently Asked Questions</h2>
         <div class="faq-item">
           <h3>How long can a 720p YouTube clip be to stay under Discord&#x27;s 10MB limit?</h3>
-          <p>At standard YouTube 720p bitrates, a 15-to-20-second MP4 clip typically lands around 5 to 9 MB. Dropping to 480p stretches that budget to roughly 30 to 45 seconds under 10 MB.</p>
+          <p>At typical YouTube H.264 720p bitrates (2 to 3.5 Mbps), a 15-to-22-second MP4 clip usually lands between 5 MB and 9.5 MB. Dropping to 480p stretches that budget to roughly 25 to 45 seconds under 10 MB.</p>
         </div>
         <div class="faq-item">
-          <h3>Why did my 1080p clip get rejected by Discord?</h3>
-          <p>1080p60 gameplay or high-motion footage uses roughly 4 to 8 Mbps, so even a 25-second 1080p clip can pass 10 MB. Selecting 480p or 720p or shortening the clip keeps it under Discord&#x27;s standard cap.</p>
+          <h3>Why did my 1080p YouTube clip get rejected by Discord without Nitro?</h3>
+          <p>1080p60 gaming or fast-action YouTube streams use roughly 4 to 8 Mbps, so even a 20-second clip can pass Discord&#x27;s 10 MB standard cap. Exporting at 480p or 720p&mdash;or trimming 5 seconds off&mdash;brings it back under 10 MB.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why upload an MP4 instead of pasting the YouTube link into Discord?</h3>
+          <p>YouTube embeds show the full video title, thumbnail, and watch progress bar outside your exact moment, and can become unavailable if deleted later. A trimmed MP4 auto-plays only your exact punchline inside chat.</p>
         </div>
         <div class="faq-item">
           <h3>Can I post a full YouTube Short directly to Discord without Nitro?</h3>
-          <p>A short 15-to-25-second Short saved in 720p via our Full Video &amp; Shorts tool usually fits under 10 MB, while 45-to-60-second 1080p Shorts often exceed 10 MB without Nitro.</p>
+          <p>A 10-to-20-second Short saved in 480p or 720p via our <a href="/youtube-shorts-downloader/">Shorts &amp; Full Video page</a> often fits under 10 MB, whereas 45-to-60-second 1080p Shorts regularly exceed 10 MB unless trimmed shorter.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What if my trimmed Discord clip is 11 MB or 12 MB?</h3>
+          <p>Drop one quality step (1080p to 720p, or 720p to 480p) on YTCuttr or shave 3 to 5 seconds off the start or end timestamp. If audio is all you need, export a small 320kbps MP3 or M4A instead.</p>
         </div>
       </section>
 
       <div class="cta-card">
-        <h3>Cut a Discord-Ready MP4 Under 10MB</h3>
-        <p>Pick exact timestamps and choose 480p or 720p in seconds.</p>
-        <a href="/" class="btn-cta">✂️ Open Clip Cutter</a>
+        <h3>Cut a Sub-10MB Discord Clip Right Now</h3>
+        <p>Trim exact seconds and download clean 480p or 720p H.264 MP4s without Nitro or watermarks.</p>
+        <a href="#blog-tool-box" class="btn-cta">&uarr; Use Discord Clip Tool Above</a>
       </div>
 
       <section class="related-box">
         <h3>Related Guides</h3>
         <div class="related-grid">
-          <a href="/blog/trim-youtube-video-for-whatsapp-status/" class="related-link">Trim YouTube Clips for WhatsApp Status (30s/60s)</a>
-          <a href="/blog/import-youtube-clips-capcut-davinci-resolve/" class="related-link">Prep 1080p YouTube Clips for CapCut & Resolve</a>
-          <a href="/blog/cut-sound-effects-meme-audio-from-youtube/" class="related-link">Cut Sound Effects & Meme Audio From YouTube</a>
+          <a href="/blog/trim-youtube-video-for-whatsapp-status/" class="related-link">Trim YouTube Clips for WhatsApp Status (30s &amp; 60s)</a>
+          <a href="/blog/cut-sound-effects-meme-audio-from-youtube/" class="related-link">Cut Meme Audio &amp; 5s Discord Soundboard SFX</a>
+          <a href="/blog/how-to-cut-youtube-video-by-timestamp/" class="related-link">How to Cut Any YouTube Video by Timestamp</a>
         </div>
       </section>
     </article>

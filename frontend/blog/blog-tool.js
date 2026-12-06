@@ -43,6 +43,51 @@
     if (box.dataset.previewActive === '1') window.btPreview(which);
   };
 
+  window.btApplyRange = function (startSec, endSec, btn) {
+    const box = document.getElementById('blog-tool-box');
+    if (!box) return;
+    const sEl = box.querySelector('input[name="start"]');
+    const eEl = box.querySelector('input[name="end"]');
+    if (sEl && typeof startSec === 'number') sEl.value = fmtTs(startSec);
+    if (eEl && typeof endSec === 'number') eEl.value = fmtTs(endSec);
+    if (btn && btn.parentElement) {
+      btn.parentElement.querySelectorAll('.bt-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    if (box.dataset.previewActive === '1') window.btPreview('start');
+  };
+
+  window.btSwitchMode = function (btn) {
+    const box = document.getElementById('blog-tool-box');
+    if (!box || !btn) return;
+    const form = box.querySelector('form');
+    const submitBtn = box.querySelector('.bt-submit-btn');
+    const controls = box.querySelector('.bt-controls');
+    const presets = box.querySelector('.bt-presets');
+    const fmtRow = box.querySelector('.bt-fmt-chips');
+    const sEl = box.querySelector('input[name="start"]');
+    const eEl = box.querySelector('input[name="end"]');
+
+    if (btn.parentElement) {
+      btn.parentElement.querySelectorAll('.bt-mode-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    const action = btn.dataset.action || '/';
+    const showTrim = btn.dataset.trim !== '0';
+    const showFmt = btn.dataset.fmt === '1';
+
+    if (form) form.setAttribute('action', action);
+    if (submitBtn && btn.dataset.cta) submitBtn.innerHTML = btn.dataset.cta;
+
+    if (controls) controls.classList.toggle('is-hidden', !showTrim);
+    if (presets) presets.style.display = showTrim ? 'flex' : 'none';
+    if (fmtRow) fmtRow.style.display = showFmt ? 'flex' : 'none';
+
+    if (sEl) sEl.disabled = !showTrim;
+    if (eEl) eEl.disabled = !showTrim;
+  };
+
   window.btPreview = function (jumpTo) {
     const box = document.getElementById('blog-tool-box');
     if (!box) return;
@@ -62,8 +107,8 @@
     if (errEl) errEl.classList.remove('visible');
     const sEl = box.querySelector('input[name="start"]');
     const eEl = box.querySelector('input[name="end"]');
-    const sSec = sEl ? parseTs(sEl.value) : 0;
-    const eSec = eEl ? parseTs(eEl.value) : 0;
+    const sSec = sEl && !sEl.disabled ? parseTs(sEl.value) : 0;
+    const eSec = eEl && !eEl.disabled ? parseTs(eEl.value) : 0;
     const seekSec = jumpTo === 'end' ? Math.max(0, eSec - 3) : sSec;
     let src = `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0&start=${seekSec}`;
     if (eSec > sSec && jumpTo !== 'end') src += `&end=${eSec}`;
