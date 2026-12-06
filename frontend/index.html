@@ -2848,9 +2848,10 @@
             this.isDurationEstimated = true;
           }
           const p = new URLSearchParams(window.location.search);
-          const ps = p.get('start') ? parseTimeString(p.get('start')) : null;
-          const pe = p.get('end') ? parseTimeString(p.get('end')) : null;
+          const ps = !window._ytcRangeApplied && p.get('start') ? parseTimeString(p.get('start')) : null;
+          const pe = !window._ytcRangeApplied && p.get('end') ? parseTimeString(p.get('end')) : null;
           if (ps !== null && pe !== null && pe > ps) {
+            window._ytcRangeApplied = true;
             this.userAdjusted = true;
             this.startSeconds = Math.max(0, Math.min(ps, this.videoDurationSeconds - 1));
             this.endSeconds = Math.max(this.startSeconds + 1, Math.min(pe, this.videoDurationSeconds));

@@ -2,7 +2,7 @@ from fastapi import FastAPI, BackgroundTasks, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from pydantic import BaseModel
-import subprocess, base64, uuid, os, re, shutil, json, tempfile, urllib.request, asyncio, time, threading, signal
+import subprocess, base64, uuid, os, re, shutil, json, tempfile, urllib.request, asyncio, time, threading, signal, hashlib
 from pathlib import Path
 from urllib.parse import quote
 
@@ -41,8 +41,9 @@ INFO_JSON_TTL = 1800   # 30 min pre-fetched stream URL cache (safely under YouTu
 INFO_PREFETCH_LOCK = threading.Lock()
 INFO_PREFETCH_EVENTS: dict[str, threading.Event] = {}
 
-# Concurrency & Smart Queue Manager (3 concurrent conversion slots; fast-track for <100MB)
+# Concurrency & Smart Queue Manager (3 heavy slots, max 6 total concurrent jobs incl. fast-track)
 MAX_CONCURRENT_JOBS = 3
+MAX_FAST_TRACK_TOTAL = 6
 MAX_QUEUE_CAP = 30
 MAX_PER_IP = 3
 COOLDOWN_DURATION = 600  # 10 minutes temporary block on excessive concurrent requests
@@ -244,7 +245,9 @@ def to_hms(s: int) -> str:
 
 def get_video_id(url: str) -> str:
     m = re.search(r'(?:v=|\/|be\/|shorts\/)([0-9A-Za-z_-]{11})', url)
-    return m.group(1) if m else url
+    if m:
+        return m.group(1)
+    return "u_" + hashlib.md5(url.encode("utf-8", errors="ignore")).hexdigest()[:16]
 
 # SAFETY LIMITS (Prevents massive cloud bandwidth spikes, disk exhaustion & abuse bans)
 MAX_CLIP_SECONDS = 300           # 5 minutes maximum duration per clip
@@ -462,7 +465,7 @@ def fetch_oembed(url: str) -> dict | None:
 # Routes
 
 @app.get("/diag")
-async def diag(url: str = "https://www.youtube.com/watch?v=aqz-KE-bpKQ"):
+def diag(url: str = "https://www.youtube.com/watch?v=aqz-KE-bpKQ"):
     cf, source = get_cookies_file()
     results = {"cookie_source": source, "cookie_file": cf}
     try:
@@ -537,7 +540,7 @@ def _write_info_json_atomic(info_json_file: Path, raw_json: str) -> bool:
         data = json.loads(raw_json)
         if not isinstance(data, dict) or not data.get("formats"):
             return False
-        tmp_path = info_json_file.with_suffix(".json.tmp")
+        tmp_path = info_json_file.with_name(f"{info_json_file.name}.{uuid.uuid4().hex[:8]}.tmp")
         tmp_path.write_text(raw_json, encoding="utf-8")
         tmp_path.replace(info_json_file)
         return True
@@ -771,7 +774,6 @@ def _run_clip(job_id: str, url: str, start_hms: str, end_hms: str, quality: str)
             if not dl_file:
                 for leftover in out_dir.glob("*"):
                     leftover.unlink(missing_ok=True)
-                cached_info.unlink(missing_ok=True)
 
         # Attempt 2: Fresh extraction with cookies (provides HLS m3u8 streams)
         if not dl_file:
@@ -916,7 +918,6 @@ def _run_download(job_id: str, url: str, quality: str):
             if not dl_file:
                 for leftover in out_dir.glob("*"):
                     leftover.unlink(missing_ok=True)
-                cached_info.unlink(missing_ok=True)
 
         # Attempt 2: Direct native download with cookies
         if not dl_file:
@@ -1069,11 +1070,10 @@ async def create_clip(req: ClipRequest, request: Request, bg: BackgroundTasks):
             raise HTTPException(429, detail="Server is currently at maximum capacity. Please wait a minute and try again.")
 
         job_id = str(uuid.uuid4())
-        IP_ACTIVE_JOBS[client_ip].add(job_id)
+        IP_ACTIVE_JOBS.setdefault(client_ip, set()).add(job_id)
 
-        # 100 MB Rule: If clip is under 100 MB -> NO WAIT (Fast-Track execution).
-        # Heavy clips (>= 100 MB) follow the 3-user concurrency queue: 4th user waits in queue.
-        if is_under_100mb or len(ACTIVE_JOBS) < MAX_CONCURRENT_JOBS:
+        # 100 MB Rule: Fast-track up to MAX_FAST_TRACK_TOTAL (6) to protect 2-vCPU VPS under burst load.
+        if (is_under_100mb and len(ACTIVE_JOBS) < MAX_FAST_TRACK_TOTAL) or len(ACTIVE_JOBS) < MAX_CONCURRENT_JOBS:
             ACTIVE_JOBS.add(job_id)
             jobs[job_id] = {
                 "status": "starting",
@@ -1140,11 +1140,10 @@ async def download_video(req: DownloadRequest, request: Request, bg: BackgroundT
             raise HTTPException(429, detail="Server is currently at maximum capacity. Please wait a minute and try again.")
 
         job_id = str(uuid.uuid4())
-        IP_ACTIVE_JOBS[client_ip].add(job_id)
+        IP_ACTIVE_JOBS.setdefault(client_ip, set()).add(job_id)
 
-        # 100 MB Rule: If clip is under 100 MB -> NO WAIT (Fast-Track execution).
-        # Heavy clips (>= 100 MB) follow the 3-user concurrency queue: 4th user waits in queue.
-        if is_under_100mb or len(ACTIVE_JOBS) < MAX_CONCURRENT_JOBS:
+        # 100 MB Rule: Fast-track up to MAX_FAST_TRACK_TOTAL (6) to protect 2-vCPU VPS under burst load.
+        if (is_under_100mb and len(ACTIVE_JOBS) < MAX_FAST_TRACK_TOTAL) or len(ACTIVE_JOBS) < MAX_CONCURRENT_JOBS:
             ACTIVE_JOBS.add(job_id)
             jobs[job_id] = {
                 "status": "starting",
@@ -1212,14 +1211,13 @@ async def get_file(job_id: str, bg: BackgroundTasks):
     if not file_path.exists() or file_path.stat().st_size < MIN_VALID_MEDIA_BYTES:
         raise HTTPException(404, detail="File corrupted or incomplete")
 
-    bg.add_task(delayed_cleanup, job_id, 30)
+    bg.add_task(delayed_cleanup, job_id, 90)
     file_size = file_path.stat().st_size
     filename = job.get("filename", "clip.mp4")
 
     headers = {
         "Content-Disposition": f'attachment; filename="{filename}"',
         "Content-Length": str(file_size),
-        "Accept-Ranges": "bytes",
     }
     return StreamingResponse(
         iterfile(file_path),

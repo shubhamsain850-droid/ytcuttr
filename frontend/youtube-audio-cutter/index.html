@@ -3450,17 +3450,23 @@
       // Mount Official YouTube Player with exact duration & seek capability
       initYouTubePlayer(data.videoId);
 
-      // Reset timestamps & slider (or prefill from ?start=&end= URL params)
+      // Reset timestamps & slider (or prefill once from ?start=&end= URL params without clamping before duration loads)
       const sliderDur = data.durationSec > 0 ? data.durationSec : 180;
       initTimelineScrubber();
       updateTimelineTicks(sliderDur);
       const qParams = new URLSearchParams(window.location.search);
-      const qs = qParams.get('start') ? parseHmsToSeconds(qParams.get('start')) : null;
-      const qe = qParams.get('end') ? parseHmsToSeconds(qParams.get('end')) : null;
+      const qs = !window._ytcAudioRangeApplied && qParams.get('start') ? parseHmsToSeconds(qParams.get('start')) : null;
+      const qe = !window._ytcAudioRangeApplied && qParams.get('end') ? parseHmsToSeconds(qParams.get('end')) : null;
       if (qs !== null && qe !== null && qe > qs) {
+        window._ytcAudioRangeApplied = true;
         userAdjustedAudio = true;
-        currentStartSec = Math.max(0, Math.min(qs, sliderDur - 1));
-        currentEndSec = Math.max(currentStartSec + 1, Math.min(qe, sliderDur));
+        if (data.durationSec > 0) {
+          currentStartSec = Math.max(0, Math.min(qs, data.durationSec - 1));
+          currentEndSec = Math.max(currentStartSec + 1, Math.min(qe, data.durationSec));
+        } else {
+          currentStartSec = Math.max(0, qs);
+          currentEndSec = qe;
+        }
       } else {
         currentStartSec = 0;
         currentEndSec = Math.min(sliderDur, 60);
