@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Trim YouTube Clips for WhatsApp Status (60s) | YTCuttr</title>
-  <meta name="description" content="Cut crisp 30s or 58s YouTube video clips under 16MB for WhatsApp Status on Android and iPhone without blurry compression.">
+  <title>Trim YouTube Clips for WhatsApp Status (90s Max) | YTCuttr</title>
+  <meta name="description" content="Cut 30s, 60s, or 90s YouTube clips in H.264 MP4 for WhatsApp Status on Android and iPhone with exact timestamp controls.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://ytcuttr.com/blog/trim-youtube-video-for-whatsapp-status/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ytcuttr.com/blog/trim-youtube-video-for-whatsapp-status/">
-  <meta property="og:title" content="Trim YouTube Clips for WhatsApp Status (60s) | YTCuttr">
-  <meta property="og:description" content="Cut crisp 30s or 58s YouTube video clips under 16MB for WhatsApp Status on Android and iPhone without blurry compression.">
+  <meta property="og:title" content="Trim YouTube Clips for WhatsApp Status (90s Max) | YTCuttr">
+  <meta property="og:description" content="Cut 30s, 60s, or 90s YouTube clips in H.264 MP4 for WhatsApp Status on Android and iPhone with exact timestamp controls.">
   <meta property="og:image" content="https://ytcuttr.com/img/feat_clip.png">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Trim YouTube Clips for WhatsApp Status (60s) | YTCuttr">
-  <meta name="twitter:description" content="Cut crisp 30s or 58s YouTube video clips under 16MB for WhatsApp Status on Android and iPhone without blurry compression.">
+  <meta name="twitter:title" content="Trim YouTube Clips for WhatsApp Status (90s Max) | YTCuttr">
+  <meta name="twitter:description" content="Cut 30s, 60s, or 90s YouTube clips in H.264 MP4 for WhatsApp Status on Android and iPhone with exact timestamp controls.">
   <meta name="twitter:image" content="https://ytcuttr.com/img/feat_clip.png">
 
   <!-- Schema BlogPosting -->
@@ -26,8 +26,8 @@
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "How to Trim YouTube Clips for WhatsApp Status (30s & 60s Mobile Guide)",
-    "description": "Cut clean 30-second or 60-second YouTube video clips under 16MB for WhatsApp Status on Android and iPhone without blurry compression or full-video downloads.",
+    "headline": "How to Trim YouTube Clips for WhatsApp Status (Up to 90s Mobile Guide)",
+    "description": "Cut clean 30s, 60s, or up to 90-second YouTube video clips in H.264 MP4 for WhatsApp Status on Android and iPhone without full-video downloads.",
     "image": "https://ytcuttr.com/img/feat_clip.png",
     "author": {
       "@type": "Organization",
@@ -43,7 +43,7 @@
       }
     },
     "datePublished": "2026-12-06",
-    "dateModified": "2026-12-06",
+    "dateModified": "2026-12-13",
     "mainEntityOfPage": "https://ytcuttr.com/blog/trim-youtube-video-for-whatsapp-status/"
   }
   </script>
@@ -87,15 +87,15 @@
         "name": "What is the WhatsApp Status video length limit in 2026?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Most updated WhatsApp apps allow up to 60 seconds per Status video clip (with some newer rollouts testing up to 90 seconds, while older app versions still cap at 30 seconds). Setting your End timestamp to 58 seconds gives a safe buffer."
+          "text": "According to WhatsApp's official Help Center, you can upload Status videos up to 90 seconds long (older builds capped Status clips at 60 or 30 seconds). Trimming to 88 seconds—or 58s / 29s for maximum compatibility—leaves a small buffer around keyframe boundaries."
         }
       },
       {
         "@type": "Question",
-        "name": "What is the maximum file size for a WhatsApp Status video?",
+        "name": "Does WhatsApp compress Status videos, and what resolution should I export?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "WhatsApp Status applies a 16 MB media ceiling per clip and re-compresses video upon upload. Trimming a crisp 720p or 1080p MP4 clip between 15 and 58 seconds keeps quality sharp while staying comfortably below the cap."
+          "text": "Yes. WhatsApp notes that Status uploads are re-compressed and may appear at lower quality than your original file. Exporting a clean 720p or 1080p H.264 MP4 gives WhatsApp's encoder better source detail so text and faces degrade less after compression."
         }
       },
       {
@@ -211,8 +211,8 @@
 
     <header class="article-header">
       <span class="article-tag">Mobile &amp; Status</span>
-      <h1>How to Trim YouTube Clips for WhatsApp Status (30s &amp; 60s Mobile Guide)</h1>
-      <div class="article-meta">Published by YTCuttr Team &bull; Updated December 6, 2026 &bull; 6 min read</div>
+      <h1>How to Trim YouTube Clips for WhatsApp Status (Up to 90s Mobile Guide)</h1>
+      <div class="article-meta">Published by YTCuttr Team &bull; Updated December 13, 2026 &bull; 6 min read</div>
     </header>
 
     <section class="blog-tool-box" id="blog-tool-box" data-err-msg="Please paste a valid YouTube link first." aria-label="YTCuttr WhatsApp Status Clip Cutter">
@@ -229,9 +229,9 @@
         </div>
         <div class="bt-presets">
           <span class="bt-chip-label">Status lengths:</span>
-          <button type="button" class="bt-chip active" onclick="btApplyRange(0, 58, this)">60s Safe Buffer (0:58)</button>
-          <button type="button" class="bt-chip" onclick="btApplyRange(0, 29, this)">30s Split (0:29)</button>
-          <button type="button" class="bt-chip" onclick="btApplyRange(0, 15, this)">15s Quick Hook (0:15)</button>
+          <button type="button" class="bt-chip active" onclick="btApplyRange(0, 88, this)">90s Safe Buffer (1:28)</button>
+          <button type="button" class="bt-chip" onclick="btApplyRange(0, 58, this)">60s Classic (0:58)</button>
+          <button type="button" class="bt-chip" onclick="btApplyRange(0, 29, this)">30s Legacy (0:29)</button>
         </div>
         <div class="bt-controls">
           <div class="bt-ts-group">
@@ -249,7 +249,7 @@
             <div class="bt-ts-bar">
               <button type="button" class="bt-jump" onclick="btNudge('end',-5)">-5s</button>
               <button type="button" class="bt-jump" onclick="btNudge('end',-1)">-1s</button>
-              <input id="bt-end" type="text" name="end" class="bt-ts-input" value="00:00:58" maxlength="8" aria-label="End Time">
+              <input id="bt-end" type="text" name="end" class="bt-ts-input" value="00:01:28" maxlength="8" aria-label="End Time">
               <button type="button" class="bt-jump" onclick="btNudge('end',1)">+1s</button>
               <button type="button" class="bt-jump" onclick="btNudge('end',5)">+5s</button>
             </div>
@@ -260,7 +260,7 @@
             <button type="button" class="bt-jump" onclick="btPreview('end')">&#9197; End</button>
           </div>
         </div>
-        <p class="bt-helper-note">Tip: Keep Status clips at <strong>58 seconds or shorter</strong> in <strong>720p or 1080p MP4</strong> so WhatsApp doesn&rsquo;t clip the final syllable or heavily downscale your text.</p>
+        <p class="bt-helper-note">Tip: Keep Status clips at <strong>88 seconds or shorter</strong> in <strong>720p or 1080p H.264 MP4</strong> (or <strong>58s / 29s</strong> for older devices) so WhatsApp doesn&rsquo;t clip the closing beat.</p>
         <div class="bt-err" role="alert"></div>
         <div class="bt-preview-wrap"><iframe title="YouTube Clip Preview" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
       </form>
@@ -268,15 +268,15 @@
 
     <article class="article-body">
       <div class="tldr-box">
-        <strong class="tldr-title">WhatsApp Status Specs (2026)</strong>
-        Modern WhatsApp builds allow up to <strong>60 seconds</strong> per single Status video (some rollouts extend to 90s, while older versions still cap at 30s) and up to <strong>16 MB</strong> in H.264 MP4 + AAC audio. Using <a href="/">YTCuttr Clip Cutter</a> right in Chrome or Safari lets you save an exact <strong>29s or 58s clip</strong> in 720p/1080p MP4 without filling your phone with a huge full video download.
+        <strong class="tldr-title">WhatsApp Status Specs (Checked Dec 2026)</strong>
+        WhatsApp&rsquo;s official Help Center states that Status video updates support <strong>up to 90 seconds</strong> per clip (older versions used 60s or 30s) and warns that Status video quality may be lower after upload re-compression. Using <a href="/">YTCuttr Clip Cutter</a> right in Chrome or Safari lets you save an exact <strong>29s, 58s, or 88s H.264 MP4</strong> at 720p or 1080p without downloading the entire video first.
       </div>
 
       <p>
-        Sharing a 45-second song lyric, cricket replay, or motivational quote on WhatsApp Status usually feels clunky: you have to download the whole 20-minute YouTube video, hunt for a splitter app full of ads, and drag WhatsApp&rsquo;s tiny finger slider until the last word gets chopped off.
+        Sharing a short song chorus, cricket replay, or motivational quote on WhatsApp Status usually feels clunky: you have to download the whole 20-minute YouTube video, hunt for a splitter app full of ads, and drag WhatsApp&rsquo;s tiny finger slider until the last word gets chopped off.
       </p>
       <p>
-        By trimming only the exact seconds you want in <a href="/">YTCuttr</a> first, you save mobile data, dodge bloatware Status splitter apps, and lock your exact ending sentence cleanly using the <code>-1s / +1s</code> controls above.
+        By trimming only the exact seconds you want in <a href="/">YTCuttr</a> first, you save mobile data, avoid bloatware splitter apps, and lock your exact ending sentence cleanly using the <code>-1s / +1s</code> controls above. (Only clip content you created or have rights/permission to share for personal Status updates under YouTube&rsquo;s and <a href="/terms">YTCuttr&rsquo;s Terms</a>.)
       </p>
 
       <h2>WhatsApp Status Video Rules &amp; Quality Sweet Spot</h2>
@@ -285,20 +285,20 @@
           <thead>
             <tr>
               <th>Spec</th>
-              <th>WhatsApp Limit</th>
-              <th>Best Practice for Crisp Status</th>
+              <th>WhatsApp Behavior</th>
+              <th>Best Practice for Clean Status</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Single Status Duration</strong></td>
-              <td>60s standard (30s legacy / 90s newer rollouts)</td>
-              <td>Trim to <strong>58s</strong> (or <strong>29s</strong>) to leave a 2-second buffer</td>
+              <td>Up to 90s official cap (60s / 30s on older builds)</td>
+              <td>Trim to <strong>88s</strong> (or <strong>58s / 29s</strong>) to leave a 2-second keyframe buffer</td>
             </tr>
             <tr>
-              <td><strong>File Size Cap</strong></td>
-              <td>16 MB per Status segment</td>
-              <td>58s at <strong>720p</strong> usually lands around 8&ndash;14 MB</td>
+              <td><strong>Upload Compression</strong></td>
+              <td>WhatsApp re-encodes Status video &amp; may lower quality</td>
+              <td>Export crisp <strong>720p or 1080p</strong> (avoid 360p so captions stay readable)</td>
             </tr>
             <tr>
               <td><strong>Container &amp; Codec</strong></td>
@@ -306,69 +306,69 @@
               <td>YTCuttr prioritizes <strong>H.264 + AAC</strong> MP4 natively</td>
             </tr>
             <tr>
-              <td><strong>Resolution</strong></td>
-              <td>WhatsApp re-compresses on upload</td>
-              <td>Download <strong>720p or 1080p</strong> (avoid 360p so captions stay readable)</td>
+              <td><strong>Max File Overhead</strong></td>
+              <td>Very long multi-hundred-MB source files take longer to process</td>
+              <td>Brief 30s&ndash;90s 720p MP4s stay compact and upload smoothly over mobile data</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <p>
-        Already eyeing a short vertical clip that is under 60 seconds from start to finish? You can grab the whole vertical Short directly on our <a href="/youtube-shorts-downloader/">YouTube Shorts Downloader page</a> instead of trimming timestamps.
+        Already eyeing a short vertical clip under 90 seconds from start to finish? You can grab the whole vertical Short directly on our <a href="/youtube-shorts-downloader/">YouTube Shorts Downloader page</a> instead of trimming timestamps.
       </p>
 
       <h2>Step-by-Step: Save &amp; Upload to WhatsApp Status (Android &amp; iPhone)</h2>
       <h3>On Android (Chrome Browser)</h3>
       <ol>
         <li>Open the YouTube app, tap <strong>Share &rarr; Copy link</strong> on the video or lyric clip.</li>
-        <li>Paste the URL into the <a href="#blog-tool-box">WhatsApp Status Trimmer at the top</a>, choose <strong>60s Safe Buffer (0:58)</strong> or <strong>30s Split (0:29)</strong>, and verify your start/end timestamps using <strong>Preview</strong>.</li>
-        <li>Tap <strong>Cut Status Clip MP4 &rarr;</strong>, wait a few seconds on YTCuttr for quality selection, pick <strong>720p</strong> (fast upload, stays safely under 16 MB) or <strong>1080p</strong>, and download.</li>
+        <li>Paste the URL into the <a href="#blog-tool-box">WhatsApp Status Trimmer at the top</a>, choose <strong>90s Safe Buffer (1:28)</strong>, <strong>60s Classic (0:58)</strong>, or <strong>30s Legacy (0:29)</strong>, and verify your start/end timestamps using <strong>Preview</strong>.</li>
+        <li>Tap <strong>Cut Status Clip MP4 &rarr;</strong>, wait a few seconds on YTCuttr for quality selection, pick <strong>720p</strong> (balanced upload speed) or <strong>1080p</strong>, and download.</li>
         <li>Open <strong>WhatsApp &rarr; Updates &rarr; My Status</strong> and select the MP4 directly from your <strong>Gallery / Downloads</strong> folder.</li>
       </ol>
 
       <h3>On iPhone (Safari &amp; Apple Photos)</h3>
       <ol>
         <li>Copy the link in the YouTube app and open <strong>ytcuttr.com</strong> in <strong>iPhone Safari</strong> (avoid in-app browsers inside Telegram or Instagram, which hide the download bar).</li>
-        <li>Trim your 29s or 58s clip and tap <strong>Download</strong> when Safari prompts.</li>
+        <li>Trim your 29s, 58s, or 88s clip and tap <strong>Download</strong> when Safari prompts.</li>
         <li>Tap the downward arrow badge beside Safari&rsquo;s address bar &rarr; <strong>Downloads</strong> &rarr; tap the MP4 file to open it in the Apple <strong>Files</strong> app.</li>
         <li>Tap the bottom-left <strong>Share</strong> icon &rarr; <strong>Save Video</strong>. It moves straight into your <strong>Photos / Camera Roll</strong> so WhatsApp Status sees it immediately.</li>
       </ol>
 
-      <h2>How to Split a 2-Minute Song or Speech Into Two Clean Status Parts</h2>
+      <h2>How to Split a 2-to-3 Minute Clip Into Clean Status Parts</h2>
       <p>
-        Want to post a 1-minute-50-second chorus + verse across two seamless Status slides? Instead of installing a heavy Android video splitter app:
+        Want to post a 2-minute-40-second chorus + verse across two seamless Status slides? Instead of installing a heavy Android video splitter app:
       </p>
       <ol>
-        <li>Set <code>Start = 00:01:00</code> and <code>End = 00:01:58</code>, click <strong>Cut &amp; Download</strong>, and save Part 1.</li>
-        <li>Without re-pasting the URL on <a href="/">YTCuttr</a>, nudge Start to <code>00:01:58</code> and End to <code>00:02:50</code>, then download Part 2.</li>
-        <li>Select Part 1 then Part 2 inside WhatsApp Status—both play back-to-back cleanly at full 720p/1080p clarity without re-encoding glitches.</li>
+        <li>Set <code>Start = 00:01:00</code> and <code>End = 00:02:28</code> (88s), click <strong>Cut &amp; Download</strong>, and save Part 1.</li>
+        <li>Without re-pasting the URL on <a href="/">YTCuttr</a>, nudge Start to <code>00:02:28</code> and End to <code>00:03:40</code>, then download Part 2.</li>
+        <li>Select Part 1 then Part 2 inside WhatsApp Status&mdash;both play back-to-back cleanly without manual finger-slider trimming on WhatsApp.</li>
       </ol>
 
       <h2>Common WhatsApp Status Problems &amp; Fixes</h2>
-      <h3>Why does WhatsApp Status look blurry after I upload a YouTube clip?</h3>
+      <h3>Why does WhatsApp Status look softer after I upload a YouTube clip?</h3>
       <p>
-        WhatsApp compresses every upload aggressively. If you start from a low-bitrate 360p clip, WhatsApp compresses an already blurry source. Starting from a clean <strong>720p or 1080p H.264 MP4</strong> clip gives WhatsApp&rsquo;s encoder far more visual detail to preserve subtitles and faces. Also tap the <strong>HD</strong> toggle if shown in your WhatsApp media composer before posting.
+        WhatsApp explicitly re-compresses Status videos upon upload, so quality can be lower than the original file. If you start from a low-bitrate 360p clip, WhatsApp compresses an already soft source. Starting from a clean <strong>720p or 1080p H.264 MP4</strong> clip gives WhatsApp&rsquo;s encoder better detail so subtitles and faces hold up as well as possible. Also tap the <strong>HD</strong> toggle when available in your composer before posting.
       </p>
 
-      <h3>Why does my 60-second clip cut off one second too early?</h3>
+      <h3>Why does my 90-second clip cut off one second too early?</h3>
       <p>
-        WhatsApp splits Status videos strictly around the 60.0s boundary (or 30.0s on older builds) based on frame keyframes. Trimming to <strong>58 seconds</strong> (or 29 seconds) builds in a 2-second cushion so the closing note or word never vanishes.
+        WhatsApp splits or trims Status videos strictly at the maximum duration boundary (90s on current apps, or 60s/30s on older builds) based on frame keyframes. Trimming to <strong>88 seconds</strong> (or 58s / 29s) builds in a 2-second cushion so the closing word never vanishes.
       </p>
 
       <div class="tip-box">
-        <strong>Audio-Only Lyrics Tip:</strong> Want just the clean MP3 audio for your own photo reel or CapCut Status edit? Use <a href="/youtube-audio-cutter/">YTCuttr Audio Cutter</a> to export a 30s&ndash;60s <strong>320k MP3</strong> or <strong>M4A</strong> audio track separately.
+        <strong>Audio-Only Lyrics Tip:</strong> Want just the clean MP3 audio for your own photo reel or CapCut Status edit? Use <a href="/youtube-audio-cutter/">YTCuttr Audio Cutter</a> to export a 30s&ndash;90s <strong>320k MP3</strong> or <strong>M4A</strong> audio track separately.
       </div>
 
       <section class="faq-block">
         <h2>Frequently Asked Questions</h2>
         <div class="faq-item">
           <h3>What is the WhatsApp Status video length limit in 2026?</h3>
-          <p>Most updated WhatsApp apps allow up to 60 seconds per Status video clip (with some newer rollouts testing up to 90 seconds, while older app versions still cap at 30 seconds). Setting your End timestamp to 58 seconds gives a safe buffer.</p>
+          <p>According to WhatsApp&#x27;s official Help Center, you can upload Status videos up to 90 seconds long (older builds capped Status clips at 60 or 30 seconds). Trimming to 88 seconds&mdash;or 58s / 29s for maximum compatibility&mdash;leaves a small buffer around keyframe boundaries.</p>
         </div>
         <div class="faq-item">
-          <h3>What is the maximum file size for a WhatsApp Status video?</h3>
-          <p>WhatsApp Status applies a 16 MB media ceiling per clip and re-compresses video upon upload. Trimming a crisp 720p or 1080p MP4 clip between 15 and 58 seconds keeps quality sharp while staying comfortably below the cap.</p>
+          <h3>Does WhatsApp compress Status videos, and what resolution should I export?</h3>
+          <p>Yes. WhatsApp notes that Status uploads are re-compressed and may appear at lower quality than your original file. Exporting a clean 720p or 1080p H.264 MP4 gives WhatsApp&#x27;s encoder better source detail so text and faces degrade less after compression.</p>
         </div>
         <div class="faq-item">
           <h3>Why did my downloaded MP4 not show up inside iPhone WhatsApp Status?</h3>
@@ -386,7 +386,7 @@
 
       <div class="cta-card">
         <h3>Trim Your WhatsApp Status Clip in Seconds</h3>
-        <p>Cut clean 29s or 58s MP4 slices in 720p or 1080p right from your phone browser.</p>
+        <p>Cut clean 29s, 58s, or 88s MP4 slices in 720p or 1080p right from your phone browser.</p>
         <a href="#blog-tool-box" class="btn-cta">&uarr; Trim Status Clip Above</a>
       </div>
 
@@ -394,7 +394,7 @@
         <h3>Related Guides</h3>
         <div class="related-grid">
           <a href="/blog/save-youtube-shorts-iphone-camera-roll-android/" class="related-link">Save YouTube Shorts to iPhone Camera Roll &amp; Android</a>
-          <a href="/blog/cut-youtube-video-for-discord-size-limit/" class="related-link">Cut a YouTube Clip Under 10MB for Discord</a>
+          <a href="/blog/cut-youtube-video-for-discord-size-limit/" class="related-link">Cut a YouTube Clip Under 20MB for Discord</a>
           <a href="/blog/why-downloaded-youtube-shorts-1080p-no-sound/" class="related-link">Why 1080p YouTube Downloads Have No Sound (Fix)</a>
         </div>
       </section>

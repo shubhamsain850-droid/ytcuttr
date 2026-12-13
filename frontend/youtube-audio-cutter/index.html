@@ -44,7 +44,7 @@
     "@type": "WebApplication",
     "name": "YTCuttr - YouTube Audio Cutter & Downloader (WAV, FLAC, MP3, M4A)",
     "url": "https://ytcuttr.com/youtube-audio-cutter/",
-    "description": "Free online YouTube Audio Cutter and Downloader. Download full audio tracks or cut specific clips by timestamp in studio WAV, lossless FLAC, 320kbps MP3, and native M4A format.",
+    "description": "Free online YouTube Audio Cutter and Downloader. Download full audio tracks or cut specific clips by timestamp in studio WAV, uncompressed-codec FLAC, 320kbps MP3, and native M4A format.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "All",
     "browserRequirements": "Requires JavaScript. Requires HTML5.",
@@ -2276,9 +2276,9 @@
                 <div class="q-left">
                   <div class="q-meta">
                     <div class="q-label" style="font-weight: 700; color: #064e3b;">FLAC <span
-                        style="font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 4px; background: #ccfbf1; color: #115e59;">Lossless</span>
+                        style="font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 4px; background: #ccfbf1; color: #115e59;">Archive Codec</span>
                     </div>
-                    <div class="q-desc">Bit-perfect audio quality • 50% smaller file size than WAV</div>
+                    <div class="q-desc">No second lossy re-encode • ~50% smaller file size than WAV</div>
                   </div>
                 </div>
                 <button type="button" class="dl-btn" style="background: #059669;"
@@ -2390,9 +2390,9 @@
                 <div class="q-left">
                   <div class="q-meta">
                     <div class="q-label" style="font-weight: 700; color: #064e3b;">FLAC <span
-                        style="font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 4px; background: #ccfbf1; color: #115e59;">Lossless</span>
+                        style="font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 4px; background: #ccfbf1; color: #115e59;">Archive Codec</span>
                     </div>
-                    <div class="q-desc">Full Track • Bit-perfect lossless studio audio • 50% size of WAV</div>
+                    <div class="q-desc">Full Track • Uncompressed FLAC container • ~50% size of WAV</div>
                   </div>
                 </div>
                 <button type="button" class="dl-btn" style="background: #059669;"
@@ -3471,9 +3471,17 @@
         currentStartSec = 0;
         currentEndSec = Math.min(sliderDur, 60);
       }
-      document.getElementById('start-time-input').value = '00:00:00';
+      document.getElementById('start-time-input').value = formatSecondsToHms(currentStartSec);
       document.getElementById('end-time-input').value = formatSecondsToHms(currentEndSec);
       updateTimelineHandles(currentStartSec, currentEndSec, sliderDur);
+      const qFmt = (qParams.get('fmt') || '').toLowerCase();
+      if (qFmt) {
+        const targetRow = document.getElementById(`qrow-clip-${qFmt}`);
+        if (targetRow) {
+          document.querySelectorAll('#clip-quality-list .quality-row').forEach(r => r.style.outline = '');
+          targetRow.style.outline = '2px solid #e63030';
+        }
+      }
 
       // Scroll to workspace on mobile
       if (window.innerWidth < 768) {

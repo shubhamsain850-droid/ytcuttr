@@ -710,6 +710,19 @@ def get_video_info(req: InfoRequest):
     raise HTTPException(400, detail="Could not fetch video info. Please verify the URL and try again.")
 
 
+def _classify_ytdlp_error(err: str, prefix: str = "Operation") -> str:
+    """Map raw yt-dlp stderr to a concise, accurate user-facing error message."""
+    if "not made this video available in your country" in err or "geo" in err.lower():
+        return "⚠️ Regional restrictions: The uploader has restricted this video by country/region, so our processing server cannot access it directly."
+    if "Private video" in err:
+        return "⚠️ This video is private and cannot be downloaded."
+    if "Sign in to confirm your age" in err:
+        return "⚠️ This video is age-restricted by YouTube."
+    if "Sign in to confirm you’re not a bot" in err or "not a bot" in err.lower():
+        return "⚠️ YouTube bot protection triggered. Please retry in a few seconds."
+    return f"{prefix} failed: {err}"
+
+
 def _run_clip(job_id: str, url: str, start_hms: str, end_hms: str, quality: str):
     t_start = time.time()
     out_dir = CLIPS_DIR / job_id
@@ -832,16 +845,7 @@ def _run_clip(job_id: str, url: str, start_hms: str, end_hms: str, quality: str)
         else:
             err = r_dl.stderr[-500:] if (r_dl and r_dl.stderr) else "Unknown download failure"
             jobs[job_id]["status"] = "error"
-            if "not made this video available in your country" in err or "geo" in err.lower():
-                jobs[job_id]["error"] = "⚠️ Regional restrictions: The uploader has restricted this video to specific countries (e.g., India). Our international servers cannot access it directly."
-            elif "Private video" in err:
-                jobs[job_id]["error"] = "⚠️ This video is private and cannot be downloaded."
-            elif "Sign in to confirm your age" in err:
-                jobs[job_id]["error"] = "⚠️ This video is age-restricted by YouTube."
-            elif "Sign in to confirm you’re not a bot" in err:
-                jobs[job_id]["error"] = "⚠️ YouTube bot protection triggered. Please retry in a few seconds."
-            else:
-                jobs[job_id]["error"] = f"Clip generation failed: {err}"
+            jobs[job_id]["error"] = _classify_ytdlp_error(err, "Clip generation")
             jobs[job_id]["debug"] = {
                 "r_dl_code": r_dl.returncode if r_dl else -1,
                 "r_dl_stderr": err,
@@ -891,7 +895,7 @@ def _run_download(job_id: str, url: str, quality: str):
             cdur = int(cdata.get("duration") or 0)
             if cdur > MAX_FULL_VIDEO_SECONDS:
                 jobs[job_id]["status"] = "error"
-                jobs[job_id]["error"] = "Full video download is limited to videos under 30 minutes to preserve server resources. Please use the Clip Cutter tab for clips up to 10 minutes."
+                jobs[job_id]["error"] = "Full video download is limited to videos under 30 minutes to preserve server resources. Please use the Clip Cutter for clips up to 5 minutes."
                 return
         except Exception:
             pass
@@ -959,16 +963,7 @@ def _run_download(job_id: str, url: str, quality: str):
         else:
             err = r.stderr[-500:] if (r and r.stderr) else "Download failed"
             jobs[job_id]["status"] = "error"
-            if "not made this video available in your country" in err or "geo" in err.lower():
-                jobs[job_id]["error"] = "⚠️ Regional restrictions: The uploader has restricted this video to specific countries (e.g., India). Our international servers cannot access it directly."
-            elif "Private video" in err:
-                jobs[job_id]["error"] = "⚠️ This video is private and cannot be downloaded."
-            elif "Sign in to confirm your age" in err:
-                jobs[job_id]["error"] = "⚠️ This video is age-restricted by YouTube."
-            elif "Sign in to confirm you’re not a bot" in err:
-                jobs[job_id]["error"] = "⚠️ YouTube bot protection triggered. Please retry in a few seconds."
-            else:
-                jobs[job_id]["error"] = f"Download failed: {err}"
+            jobs[job_id]["error"] = _classify_ytdlp_error(err, "Download")
             jobs[job_id]["time_taken"] = elapsed
             shutil.rmtree(out_dir, ignore_errors=True)
     except subprocess.TimeoutExpired:
@@ -1173,11 +1168,11 @@ async def download_video(req: DownloadRequest, request: Request, bg: BackgroundT
 
 @app.get("/status/{job_id}")
 async def get_status(job_id: str):
-    job = jobs.get(job_id)
-    if not job:
-        raise HTTPException(404, detail="Job not found")
     with QUEUE_LOCK:
-        job_copy = dict(job)
+        job = jobs.get(job_id)
+        if not job:
+            raise HTTPException(404, detail="Job not found")
+        job_copy = job.copy()
         job_copy["active_jobs"] = len(ACTIVE_JOBS)
         job_copy["waiting_count"] = len(WAITING_QUEUE)
         job_copy["max_concurrent"] = MAX_CONCURRENT_JOBS

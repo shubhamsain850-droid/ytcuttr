@@ -191,7 +191,7 @@
         <div class="bt-presets">
           <span class="bt-chip-label">Durasi cepat:</span>
           <button type="button" class="bt-chip active" onclick="btApplyRange(0, 30, this)">Klip 30d</button>
-          <button type="button" class="bt-chip" onclick="btApplyRange(0, 58, this)">Status WA (58d)</button>
+          <button type="button" class="bt-chip" onclick="btApplyRange(0, 88, this)">Status WA (88d)</button>
           <button type="button" class="bt-chip" onclick="btApplyRange(0, 180, this)">Bagian 3 Menit</button>
         </div>
         <div class="bt-controls">
@@ -240,7 +240,7 @@
       <ol>
         <li><strong>Salin tautan video:</strong> Buka YouTube, ketuk <strong>Bagikan &rarr; Salin link</strong> pada video publik, Shorts, atau arsip live stream (VOD).</li>
         <li><strong>Atur menit awal &amp; akhir di atas:</strong> Tempel link ke <a href="#blog-tool-box">kotak pemotong di atas</a>, tekan <strong>Pratinjau</strong>, lalu sesuaikan detik dengan tombol <code>-1s / +1s</code> (maksimal <strong>5 menit / 300 detik</strong> per klip).</li>
-        <li><strong>Pilih resolusi sesuai kebutuhan:</strong> Klik <strong>Potong &amp; Simpan MP4</strong> lalu pilih <strong>480p</strong> (agar ukuran di bawah 10 MB untuk Discord), <strong>720p</strong>, <strong>1080p Full HD</strong>, atau <strong>4K</strong>.</li>
+        <li><strong>Pilih resolusi sesuai kebutuhan:</strong> Klik <strong>Potong &amp; Simpan MP4</strong> lalu pilih <strong>480p</strong> (agar ukuran di bawah 20 MB untuk Discord), <strong>720p</strong>, <strong>1080p Full HD</strong>, atau <strong>4K</strong>.</li>
         <li><strong>Simpan ke galeri HP:</strong> Di Chrome Android file langsung masuk ke <em>Download / Galeri</em>. Di <strong>Safari iPhone</strong>, buka file dari aplikasi <strong>File &rarr; Unduhan</strong> lalu ketuk <strong>Bagikan &rarr; Simpan Video</strong> agar muncul di aplikasi Foto.</li>
       </ol>
 
@@ -257,16 +257,16 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Discord Gratis (&lt;10 MB)</strong></td>
+              <td><strong>Discord Gratis (&lt;20 MB)</strong></td>
               <td>480p atau 720p MP4</td>
-              <td>15 &ndash; 35 detik</td>
+              <td>20 &ndash; 50 detik (sesuai VBR)</td>
               <td>Langsung bisa dikirim tanpa Discord Nitro</td>
             </tr>
             <tr>
               <td><strong>Status WhatsApp</strong></td>
               <td>720p atau 1080p MP4</td>
-              <td>Maks 58 detik</td>
-              <td>Mencegah akhir klip terpotong otomatis di detik ke-60</td>
+              <td>Maks 88 detik (batas 90d)</td>
+              <td>Mencegah akhir klip terpotong otomatis di detik ke-90</td>
             </tr>
             <tr>
               <td><strong>Edit CapCut / Premiere / Resolve</strong></td>
