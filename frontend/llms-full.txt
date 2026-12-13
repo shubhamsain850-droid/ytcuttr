@@ -1,0 +1,85 @@
+# YTCuttr — Complete Product & Knowledge Reference
+
+URL: https://ytcuttr.com/
+Sitemap: https://ytcuttr.com/sitemap.xml
+Terms: https://ytcuttr.com/terms
+Privacy: https://ytcuttr.com/privacy
+Contact: https://ytcuttr.com/contact
+
+## What YTCuttr Does
+
+YTCuttr is a free browser-based suite of YouTube clipping, audio extraction, Shorts saving, and timestamp link utilities. Users paste a public YouTube URL, preview the video with frame/second controls (`-5s`, `-1s`, `+1s`, `+5s`, or `HH:MM:SS`), select a resolution or audio format, and download only the needed slice without installing software, browser extensions, or creating an account.
+
+### 1. Clip Cutter (https://ytcuttr.com/)
+- Purpose: Cut and download an exact time window from any public YouTube video, Short, or completed/archived live stream VOD.
+- Max clip length: 5 minutes (300 seconds) per export; source videos can be any length.
+- Video formats: MP4 prioritizing H.264 (AVC) + AAC up to 1080p/1080p60, plus 1440p and 4K (2160p) when offered by YouTube.
+- Audio option on Clip Cutter: Quick M4A audio-only download.
+- No 360p paywall, no watermark, no account signup.
+- Max single export file size: 500 MB.
+
+### 2. YouTube Audio Cutter (https://ytcuttr.com/youtube-audio-cutter/)
+- Mode 1 (Cut Audio): Up to 5 minutes (300 seconds) by exact timestamp.
+- Mode 2 (Full Audio Track): Up to 30 minutes (1800 seconds).
+- Output formats:
+  - Studio WAV (16-bit / 44.1kHz Linear PCM) — uncompressed import for FL Studio, Ableton Live, Logic Pro, Premiere Pro, CapCut, DaVinci Resolve (avoids a second lossy MP3 encode).
+  - FLAC Container — uncompressed audio codec at ~50% of WAV file size (note: YouTube streams lossy AAC/Opus audio, so WAV/FLAC preserves the decoded stream without adding lossy MP3 artifacts).
+  - 320kbps MP3 — universal playback on Android, iOS, car stereos, PowerPoint, and Discord Soundboard (4–5s under 512 KB).
+  - Native M4A (AAC) — fastest direct audio extraction without re-encoding.
+  - 128kbps MP3 — lightweight file option.
+
+### 3. YouTube Shorts & Full Video Downloader (https://ytcuttr.com/youtube-shorts-downloader/)
+- Saves complete YouTube Shorts or standard public videos up to 30 minutes long with merged H.264 + AAC MP4 audio (avoiding silent 1080p DASH streams).
+
+### 4. YouTube Timestamp Link Generator (https://ytcuttr.com/youtube-timestamp-link-generator/)
+- Creates shareable `?t=` or bounded start/end links and responsive `<iframe>` embed codes for blogs, Notion, slides, and tutorials without downloading media.
+
+## Frequently Asked Questions (Verified Specs)
+
+- **Q: Does YTCuttr work on archived YouTube live streams vs. active live streams?**
+  YTCuttr cuts segments once a public live broadcast finishes and processes into an archived VOD. Active in-progress streams and private/members-only/DRM videos cannot be cut.
+- **Q: Why did some other downloaders give 1080p MP4 with no audio?**
+  YouTube delivers 1080p+ via separate video and audio streams (DASH). YTCuttr automatically muxes video and AAC audio together on the server.
+- **Q: Why didn't a Safari download on iPhone show up in Photos automatically?**
+  iOS Safari saves MP4 downloads to `Files app -> Downloads`. Open the file in Files and tap `Share -> Save Video` to copy it into Apple Photos.
+- **Q: What are current Discord and WhatsApp Status limits documented on YTCuttr?**
+  Discord file attachments allow 20 MB on free accounts, 50 MB on Nitro Basic / Server Boost Level 2, 100 MB on Server Boost Level 3, and 1 GB on full Discord Nitro (Discord Soundboard allows <= 5 seconds and <= 512 KB). WhatsApp Status supports video updates up to 90 seconds per clip and re-compresses uploads.
+- **Q: What happened to YouTube's native Clip button?**
+  Per TeamYouTube's update, YouTube retired new viewer-created Clips in April 2026 and shifted viewers to Share at Timestamp (`?t=`), while existing clips remain viewable and creators retain Video Clips in Studio.
+
+## Complete Guide Directory
+
+### English Guides
+- https://ytcuttr.com/blog/how-to-cut-youtube-video-by-timestamp/
+- https://ytcuttr.com/blog/youtube-clip-button-missing-or-60-second-limit/
+- https://ytcuttr.com/blog/how-to-clip-youtube-live-stream/
+- https://ytcuttr.com/blog/cut-youtube-video-for-discord-size-limit/
+- https://ytcuttr.com/blog/trim-youtube-video-for-whatsapp-status/
+- https://ytcuttr.com/blog/extract-audio-sample-youtube-wav-mp3/
+- https://ytcuttr.com/blog/sample-youtube-audio-for-fl-studio-ableton/
+- https://ytcuttr.com/blog/cut-ringtone-from-youtube-iphone-android/
+- https://ytcuttr.com/blog/cut-sound-effects-meme-audio-from-youtube/
+- https://ytcuttr.com/blog/import-youtube-clips-capcut-davinci-resolve/
+- https://ytcuttr.com/blog/save-youtube-shorts-iphone-camera-roll-android/
+- https://ytcuttr.com/blog/why-downloaded-youtube-shorts-1080p-no-sound/
+- https://ytcuttr.com/blog/turn-youtube-video-into-shorts-reels/
+- https://ytcuttr.com/blog/cut-youtube-video-for-powerpoint-google-slides/
+- https://ytcuttr.com/blog/youtube-clips-for-reaction-videos-fair-use/
+- https://ytcuttr.com/blog/download-youtube-video-section-without-yt-dlp-ffmpeg/
+- https://ytcuttr.com/blog/best-free-youtube-video-cutters-no-watermark/
+- https://ytcuttr.com/blog/clipscutter-vs-ytcuttr/
+- https://ytcuttr.com/blog/y2mate-yt1s-safe-alternative/
+
+### Multilingual Guides (Hindi, Spanish, Portuguese, Indonesian)
+- Hindi Video Cutter: https://ytcuttr.com/blog/hi/youtube-video-cut-kaise-kare/
+- Hindi Shorts Downloader: https://ytcuttr.com/blog/hi/youtube-shorts-download-kaise-kare/
+- Hindi Audio & Ringtone Cutter: https://ytcuttr.com/blog/hi/youtube-se-audio-cut-ringtone-kaise-banaye/
+- Spanish Video Cutter: https://ytcuttr.com/blog/es/cortar-video-de-youtube-online/
+- Spanish Shorts Downloader: https://ytcuttr.com/blog/es/descargar-youtube-shorts-mp4/
+- Spanish Audio Cutter: https://ytcuttr.com/blog/es/cortar-audio-de-youtube-mp3/
+- Portuguese Video Cutter: https://ytcuttr.com/blog/pt/cortar-video-do-youtube-online/
+- Portuguese Shorts Downloader: https://ytcuttr.com/blog/pt/baixar-youtube-shorts-com-som/
+- Portuguese Audio Cutter: https://ytcuttr.com/blog/pt/cortar-audio-do-youtube-mp3/
+- Indonesian Video Cutter: https://ytcuttr.com/blog/id/cara-potong-video-youtube-online/
+- Indonesian Shorts Downloader: https://ytcuttr.com/blog/id/cara-download-youtube-shorts/
+- Indonesian Audio Cutter: https://ytcuttr.com/blog/id/cara-potong-audio-youtube-mp3/

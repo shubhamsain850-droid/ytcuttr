@@ -1,0 +1,32 @@
+# YTCuttr
+
+> Free online YouTube video clip cutter, timestamp trimmer, audio extractor, YouTube Shorts downloader, and timestamp link generator at https://ytcuttr.com/. No software installation, signup, or watermarks.
+
+YTCuttr runs directly in desktop and mobile browsers (Chrome, Safari, Firefox, Edge) so users can slice exact start-to-end segments from public YouTube videos, Shorts, and archived live stream VODs without downloading multi-hour full files first.
+
+## Core Tools
+
+- [YouTube Video Clip Cutter](https://ytcuttr.com/): Trim and download exact MP4 video clips up to 5 minutes (300 seconds) from public videos of any length in 360p, 480p, 720p, 1080p (including 60fps), 1440p, or 4K (2160p) when offered by the source, with merged H.264 + AAC audio.
+- [YouTube Audio Cutter](https://ytcuttr.com/youtube-audio-cutter/): Extract timestamped audio clips (up to 5 minutes) or full audio tracks (up to 30 minutes) in Studio 16-bit 44.1kHz WAV (PCM), uncompressed-codec FLAC, 320kbps MP3, Native M4A (AAC), or 128k MP3.
+- [YouTube Shorts & Full Video Downloader](https://ytcuttr.com/youtube-shorts-downloader/): Download full YouTube Shorts or standard public videos up to 30 minutes long in 720p, 1080p H.264 + AAC MP4, or higher.
+- [YouTube Timestamp Link Generator](https://ytcuttr.com/youtube-timestamp-link-generator/): Generate bounded start-and-end YouTube share links and responsive HTML iframe embeds without downloading any file.
+- [YTCutter Alternative Comparison](https://ytcuttr.com/ytcutter-alternative/): Feature comparison covering resolution support, 360p paywalls, merged DASH audio, and 4K clip slicing.
+
+## Key Facts & Specifications
+
+- **Price & Watermark:** 100% free web utility ($0, no registration, no watermark).
+- **Clip Length Limit:** Up to 5 minutes (300 seconds) per trimmed clip on any public video or archived stream VOD duration (500 MB server file limit per export).
+- **Full Video / Audio Limit:** Up to 30 minutes on `/youtube-shorts-downloader/` and `/youtube-audio-cutter/` full-track mode.
+- **Codec Compatibility:** Prioritizes H.264 (AVC) video + AAC audio inside MP4 up to 1080p for direct playback in Discord, WhatsApp Status, iPhone Photos, Android Gallery, CapCut, DaVinci Resolve, and Premiere Pro.
+- **Usage & Rights:** Intended for public, non-DRM content that users own, have permission to reuse, or use consistently with applicable terms and fair-use laws. See [Terms of Use](https://ytcuttr.com/terms).
+
+## Guides & Documentation
+
+- [All YTCuttr Guides & Tutorials](https://ytcuttr.com/blog/): Index of English, Hindi, Spanish, Portuguese, and Indonesian guides.
+- [Cut YouTube Video by Timestamp](https://ytcuttr.com/blog/how-to-cut-youtube-video-by-timestamp/): Step-by-step PC, Android, and iPhone Safari workflow.
+- [YouTube Clip Button Missing (2026)](https://ytcuttr.com/blog/youtube-clip-button-missing-or-60-second-limit/): Guide covering YouTube's April 2026 retirement of viewer Clips and modern replacements.
+- [Cut YouTube Clip Under 20MB for Discord](https://ytcuttr.com/blog/cut-youtube-video-for-discord-size-limit/): Bitrate & resolution planning for Discord's 20MB free, 50MB Nitro Basic / Lv. 2 Boost, 100MB Lv. 3, and 1GB Nitro tiers.
+- [Trim YouTube Clips for WhatsApp Status](https://ytcuttr.com/blog/trim-youtube-video-for-whatsapp-status/): Cutting 30s, 60s, and up to 90s Status MP4 clips on Android and iPhone.
+- [Extract an Audio Sample From YouTube](https://ytcuttr.com/blog/extract-audio-sample-youtube-wav-mp3/): Choosing between 16-bit WAV, FLAC, 320k MP3, and Native M4A.
+- [Import YouTube Clips Into CapCut & DaVinci Resolve](https://ytcuttr.com/blog/import-youtube-clips-capcut-davinci-resolve/): Avoiding VP9/AV1 "audio-only" timeline errors with H.264 + AAC MP4.
+- [More Complete Context (llms-full.txt)](https://ytcuttr.com/llms-full.txt): Extended reference covering all FAQs, platform workflows, and international guides.

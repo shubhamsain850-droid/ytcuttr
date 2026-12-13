@@ -10,6 +10,7 @@
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#e63030">
   <link rel="canonical" href="https://ytcuttr.com/">
+  <link rel="alternate" type="text/plain" title="YTCuttr AI Summary (llms.txt)" href="/llms.txt">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
@@ -40,22 +41,48 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;600&display=swap"
     rel="stylesheet">
 
-  <!-- WebApplication Schema -->
+  <!-- WebApplication, WebSite & Organization Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "YTCuttr",
+    "alternateName": ["YTCuttr YouTube Video Clipper", "YTCuttr Clip Cutter"],
     "url": "https://ytcuttr.com/",
-    "description": "Free online YouTube video clip cutter. Cut and save specific segments of public YouTube videos by setting start and end timestamps.",
+    "description": "Free online YouTube video clip cutter. Cut and save specific segments of public YouTube videos, Shorts, and archived live stream VODs by timestamp up to 5 minutes in 1080p and 4K MP4 without watermark or signup.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "All",
     "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "isAccessibleForFree": true,
+    "featureList": [
+      "Cut YouTube video segments by exact HH:MM:SS timestamp up to 5 minutes",
+      "360p, 480p, 720p, 1080p60, 1440p, and 4K MP4 exports when offered by source",
+      "Prioritized H.264 (AVC) video with merged AAC audio",
+      "No watermark and no account registration required",
+      "Extract WAV, FLAC, 320kbps MP3, and M4A audio via Audio Cutter"
+    ],
     "offers": {
       "@type": "Offer",
       "price": "0",
       "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "YTCuttr",
+      "url": "https://ytcuttr.com/",
+      "logo": "https://ytcuttr.com/favicon.svg"
     }
+  }
+  </script>
+
+  <!-- WebSite Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "YTCuttr",
+    "url": "https://ytcuttr.com/",
+    "inLanguage": ["en", "hi", "es", "pt", "id"]
   }
   </script>
 
