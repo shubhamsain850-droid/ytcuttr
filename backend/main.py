@@ -164,8 +164,15 @@ def check_ip_rate_limit(client_ip: str):
 
 # Dynamic Cookie Resolver
 def get_cookies_file() -> tuple[str | None, str]:
-    """Find valid YouTube cookies from /etc/secrets, Base64 env var, or raw env var."""
-    # 1. Check secret files in /etc/secrets
+    """Find YouTube cookies from a VPS file path or env var. Never from the repo."""
+    # 1. Explicit cookie file path on the server (outside the repo),
+    #    e.g. COOKIES_FILE=/etc/ytcuttr/cookies.txt
+    for var in ("COOKIES_FILE", "YOUTUBE_COOKIES_FILE", "YT_COOKIES_FILE"):
+        cookie_path = os.environ.get(var, "").strip()
+        if cookie_path and Path(cookie_path).is_file():
+            return cookie_path, f"env_file:{var}"
+
+    # 2. Check secret files in /etc/secrets
     sec_dir = Path("/etc/secrets")
     if sec_dir.exists():
         for f in sec_dir.rglob("*"):
@@ -177,15 +184,8 @@ def get_cookies_file() -> tuple[str | None, str]:
                 except Exception:
                     pass
 
-    # 2. Check bundled cookies.txt inside backend directory
-    bundled_cookie = Path(__file__).parent / "cookies.txt"
-    if bundled_cookie.exists():
-        try:
-            b_content = bundled_cookie.read_text(encoding="utf-8", errors="ignore")
-            if "youtube.com" in b_content and len(b_content.strip()) > 100:
-                return str(bundled_cookie), "bundled_file:cookies.txt"
-        except Exception:
-            pass
+    # NOTE: cookies.txt must never be bundled in the repo. Keep it on the
+    # VPS only (COOKIES_FILE path, /etc/secrets, or a cookie env var).
 
     # 3. Check env vars (try Base64 first to avoid HTML newline stripping)
     for k, v in os.environ.items():
