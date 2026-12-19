@@ -1882,70 +1882,6 @@
       color: var(--success);
     }
 
-    /* ── ADSTERRA RESPONSIVE BANNER STYLING ── */
-    .ad-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: 26px auto;
-      text-align: center;
-      width: 100%;
-      clear: both;
-    }
-
-    .ad-label {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted, #94a3b8);
-      margin-bottom: 6px;
-      user-select: none;
-    }
-
-    .ad-frame-728 {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      max-width: 728px;
-      min-height: 90px;
-      overflow: hidden;
-      border-radius: 8px;
-    }
-
-    .ad-frame-300 {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      max-width: 300px;
-      min-height: 250px;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    @media (max-width: 740px) {
-      .ad-wrapper {
-        margin: 16px auto;
-      }
-
-      .ad-frame-728-inner {
-        transform: scale(0.48);
-        transform-origin: top center;
-        margin-bottom: -46px;
-      }
-    }
-
-    @media (min-width: 480px) and (max-width: 740px) {
-      .ad-frame-728-inner {
-        transform: scale(0.65);
-        transform-origin: top center;
-        margin-bottom: -31px;
-      }
-    }
-
     /* ── HIGH-RES SPONSORED AD BADGE ── */
     .res-ad-badge {
       font-size: 9px;
@@ -2421,7 +2357,6 @@
     <!-- JAVASCRIPT APP LOGIC -->
     <script>
       const API = "https://api.ytcuttr.com";
-      const ADSTERRA_SMARTLINK = "";
 
       function isHighResQuality(res) {
         if (!res) return false;
@@ -3405,13 +3340,6 @@
           }
         }
 
-        // Open sponsored Smartlink in new tab for higher resolutions (1080p, 1440p, 4K)
-        if (isHighResQuality(selectedQuality)) {
-          try {
-            if (ADSTERRA_SMARTLINK) window.open(ADSTERRA_SMARTLINK, '_blank');
-          } catch (e) { }
-        }
-
         btn.disabled = true;
         btn.classList.add('processing');
 
@@ -3679,8 +3607,6 @@
         initTimelineScrubber();
       });
     </script>
-    <!-- SITE MAINTENANCE OVERLAY -->
-    <script src="/maintenance.js" defer></script>
 </body>
 
 </html>

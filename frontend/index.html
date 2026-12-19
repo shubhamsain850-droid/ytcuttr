@@ -389,20 +389,6 @@
       text-decoration: none;
     }
 
-    /* Move ANY floating ad iframe (Adsterra Social Bar) cleanly to bottom-right so it never touches top navbar */
-    iframe[style*="fixed"]:not(#player-frame),
-    iframe[src*="about:blank"],
-    div[class*="container-"],
-    div[id*="social-bar"],
-    div[class*="social-bar"],
-    div[class*="sb-"],
-    div[id*="sb-"] {
-      top: auto !important;
-      bottom: 16px !important;
-      right: 16px !important;
-      z-index: 9999 !important;
-    }
-
     .nav-btn:hover {
       border-color: var(--border-focus);
       color: var(--text);
@@ -2090,70 +2076,6 @@
       color: var(--success);
     }
 
-    /* ── ADSTERRA RESPONSIVE BANNER STYLING ── */
-    .ad-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: 26px auto;
-      text-align: center;
-      width: 100%;
-      clear: both;
-    }
-
-    .ad-label {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted, #94a3b8);
-      margin-bottom: 6px;
-      user-select: none;
-    }
-
-    .ad-frame-728 {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      max-width: 728px;
-      min-height: 90px;
-      overflow: hidden;
-      border-radius: 8px;
-    }
-
-    .ad-frame-300 {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      max-width: 300px;
-      min-height: 250px;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    @media (max-width: 740px) {
-      .ad-wrapper {
-        margin: 16px auto;
-      }
-
-      .ad-frame-728-inner {
-        transform: scale(0.48);
-        transform-origin: top center;
-        margin-bottom: -46px;
-      }
-    }
-
-    @media (min-width: 480px) and (max-width: 740px) {
-      .ad-frame-728-inner {
-        transform: scale(0.65);
-        transform-origin: top center;
-        margin-bottom: -31px;
-      }
-    }
-
     /* ── HIGH-RES SPONSORED AD BADGE ── */
     .res-ad-badge {
       font-size: 9px;
@@ -2831,7 +2753,6 @@
     <!-- JAVASCRIPT APP LOGIC -->
     <script>
       const API = "https://api.ytcuttr.com";
-      const ADSTERRA_SMARTLINK = "";
 
       function isHighResQuality(res) {
         if (!res) return false;
@@ -3426,24 +3347,6 @@
         if (clearBtn) clearBtn.style.display = val ? 'flex' : 'none';
         syncNavLinksWithUrl();
 
-        // Ensure any floating Adsterra Social Bar ad stays cleanly at bottom-right and never overlaps the header
-        function relocateSocialBar() {
-          document.querySelectorAll('iframe').forEach(el => {
-            if (el.id === 'player-frame' || el.classList.contains('player-iframe')) return;
-            const pos = el.style.position || window.getComputedStyle(el).position;
-            if (pos === 'fixed') {
-              el.style.setProperty('top', 'auto', 'important');
-              el.style.setProperty('bottom', '16px', 'important');
-              el.style.setProperty('right', '16px', 'important');
-              el.style.setProperty('z-index', '9999', 'important');
-            }
-          });
-        }
-        try {
-          new MutationObserver(relocateSocialBar).observe(document.documentElement, { childList: true, subtree: true });
-          window.addEventListener('load', relocateSocialBar);
-          setInterval(relocateSocialBar, 800);
-        } catch (e) { }
       }
 
       function clearUrlInput() {
@@ -3695,24 +3598,6 @@
         // Synchronize top navigation buttons with active video URL
         syncNavLinksWithUrl();
 
-        // Ensure any floating Adsterra Social Bar ad stays cleanly at bottom-right and never overlaps the header
-        function relocateSocialBar() {
-          document.querySelectorAll('iframe').forEach(el => {
-            if (el.id === 'player-frame' || el.classList.contains('player-iframe')) return;
-            const pos = el.style.position || window.getComputedStyle(el).position;
-            if (pos === 'fixed') {
-              el.style.setProperty('top', 'auto', 'important');
-              el.style.setProperty('bottom', '16px', 'important');
-              el.style.setProperty('right', '16px', 'important');
-              el.style.setProperty('z-index', '9999', 'important');
-            }
-          });
-        }
-        try {
-          new MutationObserver(relocateSocialBar).observe(document.documentElement, { childList: true, subtree: true });
-          window.addEventListener('load', relocateSocialBar);
-          setInterval(relocateSocialBar, 800);
-        } catch (e) { }
 
         // Smooth scroll on mobile
         if (window.innerWidth < 768) {
@@ -3915,13 +3800,6 @@
         if (!val.valid) {
           showToast(val.error, true);
           return;
-        }
-
-        // Open sponsored Smartlink in new tab for higher resolutions (1080p, 1440p, 4K)
-        if (isHighResQuality(selectedQuality)) {
-          try {
-            if (ADSTERRA_SMARTLINK) window.open(ADSTERRA_SMARTLINK, '_blank');
-          } catch (e) { }
         }
 
         btn.disabled = true;
@@ -4195,24 +4073,6 @@
         initTimelineScrubber();
         syncNavLinksWithUrl();
 
-        // Ensure any floating Adsterra Social Bar ad stays cleanly at bottom-right and never overlaps the header
-        function relocateSocialBar() {
-          document.querySelectorAll('iframe').forEach(el => {
-            if (el.id === 'player-frame' || el.classList.contains('player-iframe')) return;
-            const pos = el.style.position || window.getComputedStyle(el).position;
-            if (pos === 'fixed') {
-              el.style.setProperty('top', 'auto', 'important');
-              el.style.setProperty('bottom', '16px', 'important');
-              el.style.setProperty('right', '16px', 'important');
-              el.style.setProperty('z-index', '9999', 'important');
-            }
-          });
-        }
-        try {
-          new MutationObserver(relocateSocialBar).observe(document.documentElement, { childList: true, subtree: true });
-          window.addEventListener('load', relocateSocialBar);
-          setInterval(relocateSocialBar, 800);
-        } catch (e) { }
 
         const params = new URLSearchParams(window.location.search);
         const u = params.get('url') || params.get('v') || params.get('q');
@@ -4224,55 +4084,12 @@
             handleFetchClick();
             syncNavLinksWithUrl();
 
-            // Ensure any floating Adsterra Social Bar ad stays cleanly at bottom-right and never overlaps the header
-            function relocateSocialBar() {
-              document.querySelectorAll('iframe').forEach(el => {
-                if (el.id === 'player-frame' || el.classList.contains('player-iframe')) return;
-                const pos = el.style.position || window.getComputedStyle(el).position;
-                if (pos === 'fixed') {
-                  el.style.setProperty('top', 'auto', 'important');
-                  el.style.setProperty('bottom', '16px', 'important');
-                  el.style.setProperty('right', '16px', 'important');
-                  el.style.setProperty('z-index', '9999', 'important');
-                }
-              });
-            }
-            try {
-              new MutationObserver(relocateSocialBar).observe(document.documentElement, { childList: true, subtree: true });
-              window.addEventListener('load', relocateSocialBar);
-              setInterval(relocateSocialBar, 800);
-            } catch (e) { }
           }
         }
       });
 
-      // ── ADSTERRA SOCIAL BAR RELOCATION (Ensures Floating Ads Stay At Bottom-Right & Never Overlap Header Nav) ──
-      function relocateSocialBar() {
-        try {
-          const candidates = document.querySelectorAll('iframe, div[style*="fixed"], div[id*="sb-"], div[class*="sb-"], div[id*="social"], div[class*="social"], div[class*="container-"]');
-          candidates.forEach(el => {
-            if (el.id === 'player-frame' || el.classList.contains('player-iframe')) return;
-            if (el.closest('.header') || el.closest('#cutter-tool') || el.closest('.container') || el.classList.contains('header-inner') || el.classList.contains('nav-btn')) return;
-
-            const pos = el.style.position || window.getComputedStyle(el).position;
-            if (pos === 'fixed') {
-              el.style.setProperty('top', 'auto', 'important');
-              el.style.setProperty('bottom', '16px', 'important');
-              el.style.setProperty('right', '16px', 'important');
-              el.style.setProperty('z-index', '9999', 'important');
-            }
-          });
-        } catch (e) { }
-      }
-      try {
-        new MutationObserver(relocateSocialBar).observe(document.documentElement, { childList: true, subtree: true });
-        window.addEventListener('load', relocateSocialBar);
-        setInterval(relocateSocialBar, 500);
-      } catch (e) { }
 
     </script>
-    <!-- SITE MAINTENANCE OVERLAY -->
-    <script src="/maintenance.js" defer></script>
 </body>
 
 </html>

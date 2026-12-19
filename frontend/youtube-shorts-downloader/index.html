@@ -311,20 +311,6 @@
       text-decoration: none;
     }
 
-    /* Move ANY floating ad iframe (Adsterra Social Bar) cleanly to bottom-right so it never touches top navbar */
-    iframe[style*="fixed"]:not(#player-frame),
-    iframe[src*="about:blank"],
-    div[class*="container-"],
-    div[id*="social-bar"],
-    div[class*="social-bar"],
-    div[class*="sb-"],
-    div[id*="sb-"] {
-      top: auto !important;
-      bottom: 16px !important;
-      right: 16px !important;
-      z-index: 9999 !important;
-    }
-
     .nav-btn:hover {
       border-color: var(--border-focus);
       color: var(--text);
@@ -1311,62 +1297,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ── ADSTERRA RESPONSIVE BANNER STYLING ── */
-    .ad-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: 26px auto;
-      text-align: center;
-      width: 100%;
-      clear: both;
-    }
-    .ad-label {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted, #94a3b8);
-      margin-bottom: 6px;
-      user-select: none;
-    }
-    .ad-frame-728 {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      max-width: 728px;
-      min-height: 90px;
-      overflow: hidden;
-      border-radius: 8px;
-    }
-    .ad-frame-300 {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      max-width: 300px;
-      min-height: 250px;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    @media (max-width: 740px) {
-      .ad-wrapper { margin: 16px auto; }
-      .ad-frame-728-inner {
-        transform: scale(0.48);
-        transform-origin: top center;
-        margin-bottom: -46px;
-      }
-    }
-    @media (min-width: 480px) and (max-width: 740px) {
-      .ad-frame-728-inner {
-        transform: scale(0.65);
-        transform-origin: top center;
-        margin-bottom: -31px;
-      }
-    }
-
     /* ── HIGH-RES SPONSORED AD BADGE ── */
     .res-ad-badge {
       font-size: 9px;
@@ -1471,29 +1401,6 @@
         width: 100%;
         justify-content: center;
       }
-    }
-
-    /* ── COMPACT ADBLOCKER NOTICE (SHOWN ONLY IF DETECTED) ── */
-    .url-input-tip {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      padding: 8px 14px;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      color: #b91c1c;
-      line-height: 1.4;
-      animation: fadeIn 0.25s ease;
-    }
-    .url-input-tip.visible {
-      display: flex;
-    }
-    .url-input-tip .tip-icon {
-      font-size: 15px;
-      flex-shrink: 0;
     }
 
     /* ── CLOUD EMBED CONTAINER (CLOUD STYLE - 0% VPS LOAD) ── */
@@ -1842,7 +1749,6 @@
 
   <!-- APPLICATION LOGIC -->
   <script>
-    const ADSTERRA_SMARTLINK = "";
 
     // Helper: Extract 11-char Video ID
     function extractVideoId(url) {
@@ -1851,54 +1757,6 @@
       if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) return trimmed;
       const m = trimmed.match(/(?:shorts\/|v[=\/]|youtu\.be\/|\/embed\/|\/v\/|live\/)([A-Za-z0-9_-]{11})/);
       return m ? m[1] : null;
-    }
-
-    // AdBlocker Active State & Detection
-    let isAdBlockerActive = false;
-
-    function detectAdBlock() {
-      const bait = document.createElement('div');
-      bait.className = 'pub_300x250 pub_300x250m pub_728x90 text-ad textAd text_ad text_ads text-ads text-ad-links ad-banner ad-unit adsbox ad-placement';
-      bait.style.cssText = 'position: absolute !important; top: -9999px !important; left: -9999px !important; width: 1px !important; height: 1px !important;';
-      document.body.appendChild(bait);
-
-      setTimeout(() => {
-        let blocked = false;
-        if (
-          bait.offsetParent === null ||
-          bait.offsetHeight === 0 ||
-          bait.offsetLeft === 0 ||
-          bait.offsetTop === 0 ||
-          bait.offsetWidth === 0 ||
-          bait.clientHeight === 0 ||
-          bait.clientWidth === 0 ||
-          window.getComputedStyle(bait).display === 'none' ||
-          window.getComputedStyle(bait).visibility === 'hidden'
-        ) {
-          blocked = true;
-        }
-        bait.remove();
-
-        if (blocked) {
-          markAdBlockerDetected();
-        } else {
-          // Fallback probe to verify network filtering
-          fetch('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', {
-            method: 'HEAD',
-            mode: 'no-cors'
-          }).catch(() => {
-            markAdBlockerDetected();
-          });
-        }
-      }, 120);
-    }
-
-    function markAdBlockerDetected() {
-      isAdBlockerActive = true;
-      const tip = document.getElementById('url-input-tip');
-      if (tip) {
-        tip.classList.add('visible');
-      }
     }
 
     function getActiveVideoUrl() {
@@ -2014,11 +1872,6 @@
 
       hideStatus();
 
-      // Trigger Adsterra Smartlink in new tab for 100% Monetization
-      try {
-        if (ADSTERRA_SMARTLINK) window.open(ADSTERRA_SMARTLINK, '_blank');
-      } catch(e) {}
-
       const fetchBtn = document.getElementById('fetch-btn');
       if (fetchBtn) {
         fetchBtn.innerHTML = '<span>⚡ Loading...</span>';
@@ -2052,7 +1905,6 @@
 
     // Auto-read ?url=, ?v=, or ?q= on page load
     window.addEventListener('DOMContentLoaded', () => {
-      // AdBlocker check disabled while ads are deactivated
       syncNavLinksWithUrl();
       const params = new URLSearchParams(window.location.search);
       const u = params.get('url') || params.get('v') || params.get('q');
@@ -2072,31 +1924,6 @@
       const parent = el.parentElement;
       parent.classList.toggle('open');
     }
-  </script>
-  <!-- SITE MAINTENANCE OVERLAY -->
-  <script src="/maintenance.js" defer>    // Relocate floating ads to bottom-right
-    function relocateSocialBar() {
-      try {
-        const candidates = document.querySelectorAll('iframe, div[style*="fixed"], div[id*="sb-"], div[class*="sb-"], div[id*="social"], div[class*="social"], div[class*="container-"]');
-        candidates.forEach(el => {
-          if (el.id === 'player-frame' || el.classList.contains('player-iframe')) return;
-          if (el.closest('.header') || el.closest('#cutter-tool') || el.closest('.container') || el.classList.contains('header-inner') || el.classList.contains('nav-btn')) return;
-
-          const pos = el.style.position || window.getComputedStyle(el).position;
-          if (pos === 'fixed') {
-            el.style.setProperty('top', 'auto', 'important');
-            el.style.setProperty('bottom', '16px', 'important');
-            el.style.setProperty('right', '16px', 'important');
-            el.style.setProperty('z-index', '9999', 'important');
-          }
-        });
-      } catch(e) {}
-    }
-    try {
-      new MutationObserver(relocateSocialBar).observe(document.documentElement, { childList: true, subtree: true });
-      window.addEventListener('load', relocateSocialBar);
-      setInterval(relocateSocialBar, 500);
-    } catch(e) {}
   </script>
 </body>
 </html>
