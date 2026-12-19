@@ -27,3 +27,11 @@ hf_space/
 
 
 scratch/
+
+# Secrets — never commit cookies or credentials
+cookies.txt
+backend/cookies.txt
+*.cookies.txt
+
+# Cloudflare Wrangler local cache
+.wrangler/

@@ -1,10 +1,10 @@
 {
-  "enabled": true,
+  "enabled": false,
   "title": "boosting server power",
   "reason": "We are currently upgrading YTCuttr cloud servers to enable faster video cutting and higher stability. All services will resume shortly. Thank you for your patience!",
   "durationMinutes": 240,
   "startTime": "2026-11-21T11:56:23.487523",
   "endTime": "2026-11-21T15:56:23.487523",
   "formattedEndTime": "21-Nov-2026, 03:56 PM",
-  "updatedAt": "2026-11-21T11:56:23.562689"
+  "updatedAt": "2026-12-19T23:14:00+05:30"
 }
